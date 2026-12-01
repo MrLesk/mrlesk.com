@@ -130,7 +130,8 @@ jobs:
   build_talks:
     needs: plan
     if: needs.plan.outputs.talk_count != '0'
-    runs-on: ubuntu-latest
+    # Slidev's Playwright Chromium installer does not support Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       max-parallel: 4
