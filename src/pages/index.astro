@@ -6,10 +6,6 @@ const title = "Alex Gavrilescu — MrLesk";
 const description = "Personal site for Alex Gavrilescu, also known as MrLesk.";
 const year = new Date().getFullYear();
 const canonical = "https://mrlesk.com";
-const projectStats = [
-  { name: "Backlog.md", packageName: "backlog.md", stars: "7,546", downloads: "165,038" },
-  { name: "Groma.md", packageName: "groma.md", stars: "519", downloads: "9,787" },
-];
 const og = {
   type: "website",
   title,
@@ -127,38 +123,25 @@ const og = {
       <section class="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <p>
-          I lead backend and web engineering at Greentube, building low-latency
-          online gaming systems for millions of players. I have spent 14 years
-          in backend and web development, mostly with .NET and Kubernetes, and
-          I care about reducing cognitive complexity and improving performance.
+          Hi! I'm Alex Gavrilescu. I like building reliable, low-latency online gaming
+          platforms serving millions of players. I've spent 14 years in backend/web
+          (lots of .NET, Orleans, and Kubernetes), and the last few years mixing in practical AI.
         </p>
         <p>
-          I build open-source developer tools.
-          <a href="https://github.com/MrLesk/Backlog.md" target="_blank" rel="noopener">Backlog.md</a>
-          is a Markdown task manager and Kanban board for humans and AI agents
-          sharing Git repositories.
-          <a href="https://github.com/MrLesk/groma.md" target="_blank" rel="noopener">Groma.md</a>
-          scans source code into a browsable C4 architecture map and editable
-          Markdown stored in Git.
+          I care about performance, readable code, and developer experience. I enjoy pairing,
+          sketching systems, and shipping small, frequent changes. I build open-source AI developer
+          tools—including <a href="https://github.com/MrLesk/Backlog.md" target="_blank" rel="noopener">Backlog.md</a>
+          (past 7,600 GitHub stars and 170,000 npm downloads a month),
+          <a href="https://github.com/MrLesk/groma.md" target="_blank" rel="noopener">groma.md</a>
+          (a live C4 architecture map for Git repos, 500+ stars), and
+          <a href="https://codex-events.com" target="_blank" rel="noopener">Codex Events</a>—and I'm part of
+          Anthropic's Claude for Open Source program.
         </p>
         <p>
-          I help run Vienna AI Engineering and organize hands-on Codex meetups
-          and build days as an OpenAI Codex Ambassador. I also give
-          <a href="/talks">talks and workshops</a> on AI-assisted development at
-          events including Devoxx Belgium and the AI Engineer Code Summit.
-        </p>
-        <p>
-          <small>
-            {projectStats.map(({ name, packageName, stars, downloads }) => (
-              <span>
-                {name}: {stars} GitHub stars · <a
-                  href={`https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/${packageName}`}
-                  target="_blank"
-                  rel="noopener"
-                >{downloads} npm downloads</a><br />
-              </span>
-            ))}
-          </small>
+          Away from work I help run the 3,400+ member Vienna AI Engineering Meetup and host Codex
+          meetups and builds as an OpenAI Codex Ambassador. Lately I've been giving
+          <a href="/talks">talks and workshops</a> on AI-assisted development at Devoxx Belgium,
+          AI DevCon NYC, AI Engineer Code Summit, and Voxxed Days Ticino.
         </p>
       </section>
 
