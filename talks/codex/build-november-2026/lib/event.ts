@@ -1,7 +1,7 @@
 // Today's event: the Codex Community Build at TU Wien. The agenda, the rooms and the numbers on
 // the slides come from here. They match the event's page on codex-events.com (read on 2026-11-27).
 
-/** The day of the event. The live clock on "Agenda" and "Build time" only runs on this day. */
+/** The day of the event. The live clock on "Agenda", "Build time" and "Presentation time" only runs on this day. */
 export const EVENT_DAY = '2026-11-28'
 
 /** Where participants find the agenda and their credits. */

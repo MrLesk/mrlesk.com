@@ -1,9 +1,10 @@
 # ChatGPT Sites
 
 Slidev deck for Alex Gavrilescu's session at Vienna Build Day (Saturday 28 November 2026, Main
-room, 11:10 to 11:40): a presentation of ChatGPT Sites, followed at once by a workshop in which
-everyone builds a first Site. It uses the Codex light theme (`slidev-theme-codex` at the
-repository root).
+room, 11:10 to 11:40): a presentation of ChatGPT Sites, followed at once by a live build. Alex
+builds one Site on the big screen in four steps. The room watches, votes on one change and
+opens the result on a phone. People with ChatGPT Plus, Pro or Business can build along. The deck
+uses the Codex light theme (`slidev-theme-codex` at the repository root).
 
 The presentation follows the storyboard and the wording of Alex's earlier deck on the same topic,
 made for the DevDay Community Hackathon in Berlin:
@@ -30,7 +31,7 @@ mark where a click belongs and a `⏱` mark for the minute the slide should star
 
 | Page | Slide | Component | Clicks |
 | --- | --- | --- | --- |
-| `01-get-ready.md` | Get ready | `GetReadyStage` | 0 |
+| `01-get-ready.md` | Want to build along? | `GetReadyStage` | 0 |
 | `02-cover.md` | ChatGPT Sites | `SitesPromptLoop` | 0 |
 | `03-first-site.md` | Your first site | `FirstSiteStage` | 3 |
 | `04-visibility.md` | Visibility | `VisibilityStage` | 2 |
@@ -38,24 +39,24 @@ mark where a click belongs and a `⏱` mark for the minute the slide should star
 | `06-storage-and-database.md` | Storage & database | `StorageStack` | 2 |
 | `07-automations.md` | Automations | `AutomationStage` | 2 |
 | `08-plans-and-limits.md` | Plans & limits | `PlanStage` | 2 |
-| `09-live-demo.md` | Live demo | `LiveSiteFrame` | 0 |
-| `10-your-turn.md` | Your turn | `YourTurnStage` | 0 |
-| `11-pick-a-starter.md` | Pick a starter | `StarterCards` | 1 |
-| `12-your-prompt.md` | Your prompt | `PromptTemplate` | 3 |
-| `13-one-change.md` | Ask for one change | `ChangeLoop` | 1 |
-| `14-make-it-work.md` | Make it work | `TimedRound` | 1 |
-| `15-publish-and-share.md` | Publish and share | `PublishFlow` | 1 |
-| `16-neighbor-test.md` | Neighbor test | `TimedRound` | 1 |
-| `17-keep-building.md` | Keep building | `NextSteps` | 0 |
-| `18-thanks.md` | Thank you | `QrCard` | 0 |
+| `09-what-we-build.md` | What we build | `LiveSiteFrame` | 0 |
+| `10-build-with-me.md` | Build it with me | `BuildSteps` | 0 |
+| `11-prompt.md` | The prompt | `PromptTemplate` | 0 |
+| `12-preview.md` | The preview | `PreviewTest` | 0 |
+| `13-one-change.md` | One change | `ChangeVote` | 0 |
+| `14-publish-and-share.md` | Publish and share | `PublishFlow` | 0 |
+| `15-your-turn.md` | Your turn | `BuildSteps` | 0 |
+| `16-thanks.md` | Thank you | `QrCard` | 0 |
+| `17-workshop-resources.md` | Build your own Site | none | 0 |
 
-Slide 1 is on screen while people sit down. Slides 2 to 9 are the presentation, slides 10 to 17
-the workshop, and slide 18 closes the session.
+Slide 1 is on screen while people sit down. Slides 2 to 8 are the presentation, slides 9 to 15
+the live build, and slide 16 closes the session. Slide 17 is not shown: the QR code on slide 16
+opens it on people's phones.
 
 To add a slide, give its page the number of its place, rename the pages after it, and list it in
 `slides.md`. Then move the `⏱` marks of the slides after it (see "The 30 minutes").
 
-The comment at the top of each component says what every click does.
+The comment at the top of each component says what the slide does.
 
 Never add a line called `presenter` to the first block of `slides.md`. The theme's cover layout
 reads its footer text from a frontmatter line of that name, which is why the cover page has
@@ -64,27 +65,73 @@ Slidev's presenter view.
 
 ## The 30 minutes
 
-The session is planned to the minute. The presentation takes about 9 minutes, and everyone
-builds for 17 of the 30.
+| Minute | Clock | Slides | What happens |
+| --- | --- | --- | --- |
+| before 0:00 | before 11:10 | 1 Want to build along? | people sit down |
+| 0:00 | 11:10 | 2 to 8, the presentation | Alex presents |
+| 0:08 | 11:18 | 9 What we build | Alex shows the finished Site in the slide |
+| 0:09 | 11:19 | 10 Build it with me | Alex names the four steps |
+| 0:10 | 11:20 | 11 The prompt | Alex sends the prompt in ChatGPT |
+| 0:12 | 11:22 | 12 The preview | Alex tries the preview: €24 for three, €18 for four |
+| 0:15 | 11:25 | 13 One change | the room votes, Alex sends the winner |
+| 0:19 | 11:29 | 14 Publish and share | Alex publishes, the room scans the code |
+| 0:22 | 11:32 | 15 Your turn | Alex sums up |
+| 0:23 | 11:33 | 16 Thank you | questions until 11:40 |
 
-| Minute | Slides | Who is busy |
-| --- | --- | --- |
-| before 0:00 | 1 Get ready | people sitting down |
-| 0:00 | 2 to 9, the presentation | Alex |
-| 0:09 | 10 Your turn | Alex |
-| 0:10 | 11 Pick a starter, 2 minutes | everyone |
-| 0:12 | 12 Your prompt, 2 minutes | everyone |
-| 0:14 | 13 Ask for one change, while the Sites build | Alex |
-| 0:16 | 14 Make it work, 6 minutes | everyone |
-| 0:22 | 15 Publish and share, 2 minutes | everyone |
-| 0:24 | 16 Neighbor test, 5 minutes | everyone |
-| 0:29 | 17 Keep building, 18 Thank you | Alex |
+The seven minutes of questions are also the reserve. A build in ChatGPT can take a few minutes,
+and there are two of them: the Site in step 1 and the change in step 3.
 
-A time lives in three places. When you change one, change all three:
+A time lives in two places. When you change one, change both: the `⏱` mark in the page's
+speaker notes, and this table.
 
-- the `⏱` mark in the page's speaker notes
-- the length of the page's countdown: `:minutes` on `<StationTracker>` or `<TimedRound>`
-- the minutes of its station on "Your turn": `STATIONS` in `lib/workshop.ts`
+## The live build on stage
+
+From slide 10 on, the talk happens in two windows: the deck and ChatGPT. Every step has one
+slide. It says what the step is, and it stays up while ChatGPT works.
+
+Before the session:
+
+- Open ChatGPT, switch to Work, and check that `@Sites` appears when you type it.
+- Open the deck in a browser where **Copy prompt** works. Try the button once.
+- Send the prompt once at home to see what it builds and how long it takes.
+
+During the session:
+
+1. **The prompt** (slide 11). Press **Copy prompt**, paste it in ChatGPT Work and send it. People
+   who build along scan the code: it opens the same slide on their screen.
+2. **The preview** (slide 12). Stay on the slide while ChatGPT builds. Then try the preview with
+   the two checks on the slide.
+3. **One change** (slide 13). Count the hands for A, B and C. Click the winning card: that copies
+   its message and shows it under the cards. Paste it in ChatGPT and send it.
+4. **Publish and share** (slide 14). Publish in ChatGPT, open Share and choose Public. The code
+   on the slide opens the Site that was built from the same prompt before the session, because
+   the address of a Site made on stage is not known in advance.
+
+If a build takes too long, go on to the next slide and keep talking. The finished Site on slide 9
+is the backup: use it to show what the preview will look like.
+
+## The café bill splitter
+
+The example of the live build is one Site with two copies:
+
+- **The live Site** is https://vienna-cafe-bill-splitter.mrlesk.chatgpt.site/. It is public: anyone
+  with the link can open it without a sign-in. The QR code on slide 14 and the resources page
+  link to it. Its address is `LIVE_SITE_URL` in `lib/workshop.ts`.
+- **The copy in the deck** is `public/bill-splitter/index.html`. Slide 9 shows it in a frame, so
+  the slide works even when the room's network is slow. Its address is `DEMO_URL`.
+
+Never edit the copy by hand. To change the Site, ask Codex with its Sites plugin, for example
+`codex exec "@Sites Change the Vienna café bill splitter so that ..."`. Then save the new page as
+the copy:
+
+```bash
+curl -s https://vienna-cafe-bill-splitter.mrlesk.chatgpt.site/ -o public/bill-splitter/index.html
+```
+
+The saved page ends with a short script that the Site's host adds. It does no harm in the copy.
+
+After using a control inside the frame on slide 9, click the slide's heading to give the keyboard
+back to the deck.
 
 ## How the motion works
 
@@ -102,9 +149,11 @@ Each kind of motion has one way to build it.
   presenter clicks forward onto its step. In the overview, in the presenter's preview of the next
   slide and in exports the whole text is simply there.
 - **Loops** keep a slide alive while it stays up: the steps that light up one after another on
-  "Get ready", the small scenes on "Pick a starter". They are CSS animations that repeat forever.
+  "Want to build along?" and on "Publish and share". They are CSS animations that repeat forever.
   Elements take turns through a `--order` number that sets each one's delay.
-- **Clocks** go through `composables/useCountdown.ts` and `components/CountdownTimer.vue`.
+- **Buttons on a slide** ("Copy prompt", the vote cards, "Reset demo") are ordinary buttons, not
+  Slidev clicks. Each one ends its click with `releaseFocus` from `lib/focus.ts`, so the keyboard
+  moves the slides again right away.
 - **The running day** on "Automations" is the one place where a script moves things frame by
   frame. `AutomationStage.vue` keeps the made-up time in `hoursSinceMonday` and draws the clock,
   the sky and the runs from it.
@@ -113,73 +162,19 @@ A delay belongs on the rule of the step that starts it (`.s2 .thing { transition
 never on the base rule. That way things come in one after another, and a click back hides them
 all at once.
 
-### The clocks
-
-Every slide where the room works has a countdown: a small one in the corner, or a big one in
-the middle.
-
-- The slide's first click starts the clock.
-- Once started, a clock runs to zero whatever happens next. You can show another slide and come
-  back: it has kept counting.
-- A click back within five seconds of the start cancels it. That is the way out of a start by
-  mistake.
-- At zero the ring turns amber and the time blinks.
-- Reloading the page resets every clock.
-
-A slide can hold only one clock, because a clock is named after its slide's number.
+The theme sets the margins of every paragraph on a slide. To put space above a line such as
+`.kicker` or `.aside`, give the element above it a bottom margin.
 
 ## Where to change what
 
-- **The workshop's words and numbers**: `lib/workshop.ts`. It holds the three stations, the
-  three starters, the prompt sentence and the deck's address.
+- **The live build's words**: `lib/workshop.ts`. It holds the prompt, the four steps, the three
+  changes to vote on, and the addresses of the Site and of the deck.
 - **The example Site** that the presentation follows (its name, headline and addresses):
   `lib/example-site.ts`. Its picture is `components/MiniSite.vue`, and the map in it is
   `components/MapArt.vue`.
 - **The schedule on "Automations"**: `TASK` and `RUN_HOUR` in `components/AutomationStage.vue`.
 - **Colours and motion curves shared by the mock screens**: the `--sites-` variables at the top of
   `style.css`. The theme's own colours start with `--codex-`.
-- **The prompts on the cover**: `PROMPTS` in `components/SitesPromptLoop.vue`.
-- **The prompt on "Your first site"**: `PROMPT` in `components/FirstSiteStage.vue`.
-- **Plans and numbers**: `PLANS` and `INCLUDED_TODAY` in `components/PlanStage.vue`.
-- **The rest of the day on "Keep building"**: `STOPS` in `components/NextSteps.vue`.
-- **Icons**: `ICON_PATHS` in `components/SiteIcon.vue`.
-
-## The QR codes
-
-Both QR codes are made from `DECK_URL` in `lib/workshop.ts`, the address of the published deck.
-
-- "Thank you" opens the deck.
-- "Pick a starter" opens "Your prompt" on a person's own screen, where the "Copy prompt" button
-  copies the prompt that is shown. It leads to `/your-prompt`, the `routeAlias` of
-  `pages/12-your-prompt.md`, not to a slide number, so it keeps working when slides move. If you
-  rename the alias, change `PROMPT_SLIDE_ALIAS` in `lib/workshop.ts` too.
-
-## The live demo
-
-`pages/09-live-demo.md` frames the participant map. Its `url` is the live Site.
-
-Without more settings the frame shows a drawn map. The arrow button opens the live Site in a new
-tab, and Expand lets the frame fill the slide.
-
-To load the live Site inside the slide, add `embed`:
-
-```html
-<LiveSiteFrame url="https://your-map.yourname.chatgpt.site" embed />
-```
-
-This only works when the Site allows this deck to embed it. A Site lists the addresses that may
-embed it in its `Content-Security-Policy` header, under `frame-ancestors`. The Berlin map allows
-only the Berlin deck and chatgpt.com, so on this deck its frame stays empty. Ask ChatGPT, in the
-Site's own chat, to allow these two addresses:
-
-- `https://mrlesk.com`, for the published deck
-- `http://localhost:3030`, for `bun run dev` (use the port your dev server prints)
-
-Check the result with:
-
-```bash
-curl -sI https://your-map.yourname.chatgpt.site | grep -i content-security-policy
-```
 
 ## Facts on the slides
 
@@ -199,7 +194,7 @@ moved by a month since the check three days before. Check these again before eac
 | Hosting is free through January 31, 2027 | Sites docs, "Usage and cost" |
 | OpenAI plans to start charging on February 1, 2027, above a monthly allowance of 125 credits (Plus), 375 (Pro), 125 per seat (Business). The rates are "approximate" | Sites docs, "Usage and cost" |
 | On the web, open the preview and select Edit to describe a change | [Walkthrough: Build a shareable site](https://developers.openai.com/training/walkthroughs/build-a-shareable-site) |
-| The times on "Keep building": 11:40, 13:15, 16:00 | The Build Day agenda |
+| The challenge "A site someone can use" is in room U1-1 (speaker notes of "Your turn") | The event's challenge list on codex-events.com, checked 2026-11-27 |
 
 The schedule's task on "Automations" (new guests from the event's guest list) is our example.
 OpenAI's docs give no example.
@@ -208,7 +203,7 @@ Only in the speaker notes, because no official page states it: Sites has been av
 UK, the EEA and Switzerland for Plus and Pro since July 20, 2026. This comes from an article
 that quotes a post by OpenAI Developers.
 
-Not checked against the product: the three starter prompts in `lib/workshop.ts`. Send each one
+Not checked against the product: the three changes to vote on in `lib/workshop.ts`. Send each one
 to ChatGPT before the event and see what it builds and how long it takes.
 
 ## Publishing
@@ -218,3 +213,6 @@ https://mrlesk.com/talks/codex/chatgpt-sites/: GitHub Actions builds it, and the
 picks up the new release within five minutes (see `deploy/README.md`). It is unlisted: the
 site's Talks page does not link to it, so people only reach it through its address or the QR
 codes.
+
+The QR codes on slides 11 and 16 lead to the published deck. They only open the new slides once
+the deck is published.

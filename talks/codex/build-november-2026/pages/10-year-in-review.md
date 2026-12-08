@@ -7,7 +7,7 @@ clicks: 8
 <YearInReview />
 
 <!--
-From 17:00. One click per event; the pictures turn by themselves while you talk.
+After the presentations. One click per event; the pictures turn by themselves while you talk.
 
 [click] 10 March: OpenClaw & Codex, the lightning talks night at Magenta HQ with Vienna AI Engineering. 253 RSVPs.
 

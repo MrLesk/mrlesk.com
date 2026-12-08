@@ -2,10 +2,10 @@
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useSlideSteps } from '../composables/useSlideSteps'
 
-// Slide "Get ready": on screen while people sit down, so everyone can check before the
-// presentation that they can build. It has no clicks. Two things keep moving for as long as
-// the slide is up: the three steps light up one after another, and the message box keeps
-// typing "@Sites".
+// Slide "Get ready": on screen while people sit down. It tells the people who want to build
+// along how to check that they can, and everyone else that watching is fine. It has no clicks.
+// Two things keep moving for as long as the slide is up: the three steps light up one after
+// another, and the message box keeps typing "@Sites".
 const { isLive } = useSlideSteps(0)
 
 const STEPS = [
@@ -46,13 +46,13 @@ onBeforeUnmount(() => clearInterval(blinker))
 
     <div class="ready-check">
       <SitesPrompt class="ready-prompt" text="" :mention="isMentionShown" placeholder="the site you want to build" />
-      <p class="ready-line"><SiteIcon name="check" class="ready-tick" /><span>You see <strong>@Sites</strong>? You are ready.</span></p>
+      <p class="ready-line"><SiteIcon name="check" class="ready-tick" /><span>You see <strong>@Sites</strong>? You can build along.</span></p>
     </div>
 
-    <div class="ready-fallback">
-      <strong>No Work or @Sites?</strong>
-      Sit next to someone who has it, or take the browser starter.
-    </div>
+    <p class="aside">
+      <strong>No Plus? Just watch.</strong>
+      We build one Site together on the big screen.
+    </p>
 
     <p class="ready-footnote">Sites needs ChatGPT Plus, Pro or Business.</p>
   </div>
@@ -172,20 +172,9 @@ onBeforeUnmount(() => clearInterval(blinker))
 
 /* ── No access ──────────────────────────────────────────────────────────── */
 
-.ready-fallback {
+/* The side note's look is `.aside` in style.css. Here it only stands a little lower. */
+.ready .aside {
   margin-top: calc(34 * var(--pt));
-  padding: calc(16 * var(--pt)) calc(20 * var(--pt));
-  border: 1.5px dashed rgba(3, 10, 24, 0.22);
-  border-radius: calc(14 * var(--pt));
-  color: var(--codex-fg-muted);
-  font-size: calc(17 * var(--pt));
-  animation: sites-rise 700ms var(--sites-ease-out) 750ms both;
-}
-
-.ready-fallback strong {
-  margin-right: calc(6 * var(--pt));
-  color: var(--codex-fg);
-  font-weight: 600;
 }
 
 .ready-footnote {

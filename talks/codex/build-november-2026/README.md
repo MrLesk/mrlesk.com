@@ -24,8 +24,9 @@ mark where a click belongs.
 | before 10:00 | 1 | on screen while people sit down |
 | 10:00 | 2 to 7 | the kickoff. After slide 4, EULiST presents for about 10 minutes |
 | 10:40 to 17:00 | 8 | stays on screen during build time |
-| 17:00 | 9 to 14 | the year in review and the thank-yous |
-| 18:00 | 15 | stays on screen during the networking |
+| 17:00 | 9 | stays on screen during the presentations |
+| after the presentations | 10 to 15 | the year in review and the thank-yous |
+| 18:00 | 16 | stays on screen during the networking |
 
 ## Slides
 
@@ -41,14 +42,15 @@ mark where a click belongs.
 | `05-agenda.md` | Agenda | `AgendaTimeline` | 0 |
 | `06-house-rules.md` | House rules | `HouseRules` | 0 |
 | `07-before-you-start.md` | Before you start | `RoomGuide` | 0 |
-| `08-build-time.md` | Build time | `BuildTimeStage` | 0 |
-| `09-year-in-review.md` | A year in review | `YearInReview` | 8 |
-| `10-thank-you-community.md` | Thank you, community | `PhotoWall` | 0 |
-| `11-thank-you-staff.md` | Thank you, staff | `GradientStage` | 0 |
-| `12-thank-you-hosts.md` | Thanks again, EULiST and TU Wien | `GradientStage` | 0 |
-| `13-fiancee.md` | Thank you | `FianceeReveal` | 1 |
-| `14-see-you-next-year.md` | See you next year | `GradientStage`, `ConfettiRain` | 0 |
-| `15-drinks-and-friends.md` | Drinks and friends | `PhotoWall` | 0 |
+| `08-build-time.md` | Build time | `DayPartStage` | 0 |
+| `09-presentation-time.md` | Presentation time | `DayPartStage` | 0 |
+| `10-year-in-review.md` | A year in review | `YearInReview` | 8 |
+| `11-thank-you-community.md` | Thank you, community | `PhotoWall` | 0 |
+| `12-thank-you-staff.md` | Thank you, staff | `GradientStage` | 0 |
+| `13-thank-you-hosts.md` | Thanks again, EULiST and TU Wien | `GradientStage` | 0 |
+| `14-fiancee.md` | Thank you | `FianceeReveal` | 1 |
+| `15-see-you-next-year.md` | See you next year | `GradientStage`, `ConfettiRain` | 0 |
+| `16-drinks-and-friends.md` | Drinks and friends | `PhotoWall` | 0 |
 
 To add a slide, give its page the number of its place, rename the pages after it, and list it in
 `slides.md`.
@@ -101,7 +103,7 @@ part of the picture wall or the strip.
   events. News without an official picture uses one of the two text animations of
   `components/MiniScene.vue`. Never draw a picture or logo of your own for an OpenAI product.
 - **The events of the year**: `lib/year.ts`, with each event's title, date, place, sign-ups and
-  picture folder. The number of events plus 1 is the `clicks:` of `pages/09-year-in-review.md`.
+  picture folder. The number of events plus 1 is the `clicks:` of `pages/10-year-in-review.md`.
 - **How pictures are found**: `lib/photos.ts`.
 - **Colours and motion curves that the slides share**: the `--deck-` variables at the top of
   `style.css`. The theme's own colours start with `--codex-`.
@@ -125,8 +127,8 @@ Each kind of motion has one way to build it.
   once its card is shown.
 - **The pile of pictures** on the year in review is `components/PhotoStack.vue`. Every few seconds
   a timer slides the top picture off and puts it at the bottom of the pile.
-- **The clock** on "Agenda" and "Build time" goes through `composables/useNow.ts`. It only shows
-  on the day of the event (`EVENT_DAY` in `lib/event.ts`).
+- **The clock** on "Agenda", "Build time" and "Presentation time" goes through
+  `composables/useNow.ts`. It only shows on the day of the event (`EVENT_DAY` in `lib/event.ts`).
 
 A delay belongs on the rule of the step that starts it (`.s1 .thing { transition-delay: ... }`),
 never on the base rule. That way things come in one after another, and a click back hides them

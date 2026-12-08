@@ -2,6 +2,7 @@
 layout: default
 title: Your first site
 clicks: 3
+routeAlias: your-first-site
 ---
 
 # Your first site

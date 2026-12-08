@@ -3,7 +3,7 @@ layout: full
 title: Build time
 ---
 
-<BuildTimeStage />
+<DayPartStage title="Build time" platform-qr />
 
 <!--
 This slide stays on screen during build time. On the day it shows the time and what comes next.

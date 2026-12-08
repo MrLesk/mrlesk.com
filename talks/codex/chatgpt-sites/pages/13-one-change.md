@@ -1,25 +1,28 @@
 ---
 layout: default
-title: Ask for one change
-clicks: 1
+title: One change
 ---
 
-# Ask for one change
+# One change
 
-<StationTracker :current="2" />
+<StepTracker :current="3" />
 
-<ChangeLoop />
+<p class="lede">You pick it. Hands up for A, B or C.</p>
+
+<ChangeVote />
+
+<p class="kicker">One change per message.</p>
 
 <!--
-⏱ 0:14. Two minutes. You talk while their Sites build.
+⏱ 0:15 (11:25). Four minutes.
 
-Your first preview will not be perfect. That is normal. Try your action. Then tell ChatGPT what happened.
+The first preview is never the last. You change a Site by asking for it.
 
-A good message has three parts: what you did, what you expected, and what happened.
+Read the three choices and count the hands. Click the winning card: that copies its message. Switch to ChatGPT, paste it and send it.
 
-[click] For example: when I press Sign up, I expected a thank-you message, but nothing happened.
+While it builds: one change per message. If you ask for five things, you cannot tell which one broke the page. And say what you expect, like the €15 in choice A. Then you can test it.
 
-One change per message. If you ask for five things, you cannot tell which one broke it.
+When the preview is back, test the change with the room.
 
 On the web, open the preview and select Edit to describe a change. In the desktop app you can leave a comment on the part you want to change.
 

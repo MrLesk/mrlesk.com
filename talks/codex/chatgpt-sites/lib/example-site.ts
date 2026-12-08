@@ -1,4 +1,5 @@
-// The made-up Site that the slides follow from the first prompt to the live demo.
+// The made-up Site that the presentation (slides 2 to 8) follows from the first prompt on.
+// The live build has its own example, the café bill splitter in lib/workshop.ts.
 // Change a value here and every slide that shows it follows.
 
 /** The name in the Site's top bar. */

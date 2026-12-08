@@ -79,6 +79,24 @@
   animation: sites-rise 900ms var(--sites-ease-out) 100ms both;
 }
 
+/* A side note for one group of people, in a dashed box under a slide's main content.
+   The theme sets the margins of every paragraph, so the element above the note makes the space
+   between the two with its own bottom margin. */
+.aside {
+  padding: calc(16 * var(--pt)) calc(20 * var(--pt));
+  border: 1.5px dashed rgba(3, 10, 24, 0.22);
+  border-radius: calc(14 * var(--pt));
+  color: var(--codex-fg-muted);
+  font-size: calc(17 * var(--pt));
+  animation: sites-rise 700ms var(--sites-ease-out) 750ms both;
+}
+
+.aside strong {
+  margin-right: calc(6 * var(--pt));
+  color: var(--codex-fg);
+  font-weight: 600;
+}
+
 /* ── Thank you ───────────────────────────────────────────────────────────── */
 
 .slidev-layout.thanks .thanks-body h1 {

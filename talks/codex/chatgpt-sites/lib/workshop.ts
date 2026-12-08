@@ -1,87 +1,63 @@
-// Texts and numbers of the workshop part of the deck (slide 1 and slides 9 to 16).
+// Texts and addresses of the live build (slides 9 to 17).
 // Change a value here and every slide that shows it follows.
 
-/**
- * Where the published deck lives. The QR codes are made from it.
- * A slide's number or its `routeAlias` after it opens that slide.
- */
-export const DECK_URL = 'https://mrlesk.com/talks/codex/chatgpt-sites/'
-
-/** The same address as people read it out or type it: no "https://", no slash at the end. */
-export const DECK_ADDRESS = DECK_URL.replace('https://', '').replace(/\/$/, '')
+/** The prompt that builds the café bill splitter. "The prompt" shows it and copies it. */
+export const WORKSHOP_PROMPT = '@Sites Build a one-page Vienna café bill splitter. Start with a €72 bill, three people and no tip. Let visitors change the bill, people and tip, then show what each person pays in euros. Use large controls.'
 
 /**
- * Where the slide with the prompt to copy lives, after DECK_URL. The QR code on "Pick a starter"
- * leads here. It is the `routeAlias` in pages/12-your-prompt.md, so it keeps working when the
- * slides move. Change both together.
+ * The four steps of the live build, in order. "Build it with me" and "Your turn" draw them as
+ * cards. The marker in the corner of the four step slides shows which step is on.
  */
-export const PROMPT_SLIDE_ALIAS = 'your-prompt'
-
-/**
- * The three stations every participant passes. `minutes` is the time the room spends at a
- * station: it is the sum of that station's slides in the storyboard's clock.
- */
-export const STATIONS = [
-  { name: 'Page', what: 'A prompt, then a preview', minutes: 4 },
-  { name: 'Action', what: 'Make it work', minutes: 8 },
-  { name: 'Neighbor', what: 'Publish, then a real try', minutes: 7 },
+export const BUILD_STEPS = [
+  { name: 'Prompt', what: 'Say what you want' },
+  { name: 'Preview', what: 'Try it in private' },
+  { name: 'Change', what: 'Ask for one thing' },
+  { name: 'Share', what: 'Publish and send the link' },
 ]
 
-/** The three parts of the prompt that each participant fills in. */
-export type PromptParts = { who: string, visitorsCan: string, andSee: string }
-
 /**
- * The prompt everyone sends, in pieces. A piece is fixed text, or the name of the open part
- * that goes there. The slide draws it from this list, and `promptFor` makes the text to copy
- * from it, so the two cannot drift apart.
+ * The three changes the room votes on in step 3. `request` is the message for ChatGPT: a click
+ * on the choice's card copies it. Each request says what to expect, so the change can be tested.
  */
-export const PROMPT_SENTENCE: readonly (string | { part: keyof PromptParts })[] = [
-  'Build a one-page site for ',
-  { part: 'who' },
-  '. Visitors can ',
-  { part: 'visitorsCan' },
-  ' and see ',
-  { part: 'andSee' },
-  '. Start with example data. Mobile friendly.',
-]
-
-/** What the open parts say before anyone fills them in. */
-export const OPEN_PROMPT_PARTS: PromptParts = {
-  who: '[who]',
-  visitorsCan: '[one action]',
-  andSee: '[result]',
-}
-
-/**
- * The three ready-made ideas. Each one fills the open parts of the prompt.
- * `action` is the one working action of the page, in a word or two.
- */
-export const STARTERS: readonly (PromptParts & { name: string, action: string })[] = [
+export const CHANGE_CHOICES = [
   {
-    name: 'Club finder',
-    action: 'search',
-    who: 'new students in Vienna',
-    visitorsCan: 'type an interest',
-    andSee: 'matching clubs',
+    name: 'Round up',
+    what: 'Nobody counts cents',
+    request: 'Add a "Round up" switch. When it is on, each person pays the next whole euro. For example, €72 for five people is €14.40 each, so it shows €15 each.',
   },
   {
-    name: 'Volunteer signup',
-    action: 'sign up',
-    who: 'neighbors at a clean-up day',
-    visitorsCan: 'sign up for a time slot',
-    andSee: 'how many spots are left',
+    name: 'Who pays?',
+    what: 'One person pays it all',
+    request: 'Add a "Who pays?" button. It picks one of the people at random and shows that this person pays the whole bill, for example "Person 2 pays €72.00".',
   },
   {
-    name: 'Calculator',
-    action: 'calculate',
-    who: 'friends who share a bill',
-    visitorsCan: 'enter the total and the tip',
-    andSee: 'what each person pays',
+    name: 'Viennese look',
+    what: 'Dark wood and marble',
+    request: 'Make it look like a classic Viennese coffee house: dark wood, a marble table and warm cream paper. Keep every control and every number as it is.',
   },
 ]
 
-/** The whole prompt as text, with the given words in its open parts. */
-export function promptFor(parts: PromptParts): string {
-  const sentence = PROMPT_SENTENCE.map(piece => (typeof piece === 'string' ? piece : parts[piece.part])).join('')
-  return `@Sites ${sentence}`
-}
+/** Where the published deck lives. The QR codes to the prompt and the resources start with it. */
+const DECK_URL = 'https://mrlesk.com/talks/codex/chatgpt-sites/'
+
+/** The slide with the prompt to copy. `your-prompt` is the `routeAlias` of pages/11-prompt.md. */
+export const PROMPT_URL = `${DECK_URL}your-prompt`
+
+/** The page behind the closing QR code. `workshop-resources` is the `routeAlias` of pages/17. */
+export const RESOURCES_URL = `${DECK_URL}workshop-resources`
+
+/**
+ * The finished café bill splitter on ChatGPT Sites. It is public, so the room can open it from
+ * the QR code on "Publish and share". To change this Site, ask Codex with its Sites plugin
+ * (`@Sites`), then save the new page as public/bill-splitter/index.html.
+ */
+export const LIVE_SITE_URL = 'https://vienna-cafe-bill-splitter.mrlesk.chatgpt.site/'
+
+/** The same address as people read it: no "https://" and no slash at the end. */
+export const LIVE_SITE_ADDRESS = LIVE_SITE_URL.replace('https://', '').replace(/\/$/, '')
+
+/**
+ * A copy of that Site that ships with the deck. "What we build" shows it in a frame, so the
+ * slide works even when the room's network is slow.
+ */
+export const DEMO_URL = `${import.meta.env.BASE_URL}bill-splitter/index.html`

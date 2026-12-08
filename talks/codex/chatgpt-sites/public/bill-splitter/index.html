@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vienna café bill splitter</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #29231f;
+      background: #fcf7ef;
+      --wine: #792d3b;
+      --line: #dfd2c2;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.125rem, 4vw, 2.5rem);
+      min-height: 100svh;
+      max-width: 68rem;
+      margin: auto;
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    h1 {
+      margin: 0 0 0.9rem;
+      font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.08 Georgia, serif;
+      letter-spacing: -0.035em;
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    fieldset {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    legend, .bill-label {
+      display: block;
+      margin-bottom: 0.35rem;
+      padding: 0;
+      font-weight: 650;
+    }
+
+    .amount {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: 14rem;
+      padding: 0 0.85rem;
+      border: 1px solid #a69385;
+      border-radius: 0.5rem;
+      background: #fffdf9;
+    }
+
+    .amount:focus-within { outline: 2px solid var(--wine); }
+    .amount input {
+      width: 100%;
+      min-height: 2.55rem;
+      padding: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: inherit;
+      font: 650 1.15rem system-ui, sans-serif;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .options label {
+      position: relative;
+      display: grid;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      place-items: center;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid #a69385;
+      border-radius: 0.5rem;
+      background: #fffdf9;
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .options input {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .options label:has(input:checked) {
+      border-color: var(--wine);
+      background: var(--wine);
+      color: #fff;
+    }
+
+    .options label:has(input:focus-visible) {
+      outline: 2px solid var(--wine);
+      outline-offset: 2px;
+    }
+
+    .receipt {
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: #fffdf9;
+      box-shadow: 0 0.5rem 1.6rem #56392012;
+    }
+
+    .receipt h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 650;
+    }
+
+    output {
+      display: block;
+      margin: 0.35rem 0;
+      color: var(--wine);
+      font: 700 clamp(2rem, 7vw, 5rem)/1.08 Georgia, serif;
+      font-variant-numeric: lining-nums tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .receipt p { margin: 0; color: #564840; }
+    dl {
+      display: grid;
+      gap: 0.3rem;
+      margin: 0.95rem 0 0;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #a69385;
+    }
+
+    dl div { display: flex; justify-content: space-between; gap: 0.5rem; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; }
+    dl div:last-child { font-weight: 700; }
+
+    @media (max-width: 39rem) {
+      main { grid-template-columns: 1fr; align-content: center; }
+      output { font-size: clamp(2.5rem, 12vw, 4rem); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="title">
+      <h1 id="title">Vienna café bill splitter</h1>
+      <form id="split-form" autocomplete="off">
+        <div>
+          <label class="bill-label" for="bill">Bill in euros</label>
+          <div class="amount">
+            <span aria-hidden="true">€</span>
+            <input id="bill" name="bill" type="number" value="72.00" min="0" max="10000" step="0.01" inputmode="decimal" required>
+          </div>
+        </div>
+        <fieldset>
+          <legend>People</legend>
+          <div class="options">
+            <label><input type="radio" name="people" value="2">2</label>
+            <label><input type="radio" name="people" value="3" checked>3</label>
+            <label><input type="radio" name="people" value="4">4</label>
+            <label><input type="radio" name="people" value="5">5</label>
+            <label><input type="radio" name="people" value="6">6</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Tip</legend>
+          <div class="options">
+            <label><input type="radio" name="tip" value="0" checked>0%</label>
+            <label><input type="radio" name="tip" value="10">10%</label>
+            <label><input type="radio" name="tip" value="15">15%</label>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="receipt" aria-labelledby="share-label">
+      <h2 id="share-label">Each person pays</h2>
+      <output id="share" for="bill" aria-live="polite">€24.00</output>
+      <p id="summary">3 people, 0% tip</p>
+      <dl>
+        <div><dt>Bill</dt><dd id="subtotal">€72.00</dd></div>
+        <div><dt>Tip</dt><dd id="gratuity">€0.00</dd></div>
+        <div><dt>Total</dt><dd id="total">€72.00</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector('#split-form')
+    const bill = form.elements.bill
+    const share = document.querySelector('#share')
+    const summary = document.querySelector('#summary')
+    const subtotal = document.querySelector('#subtotal')
+    const gratuity = document.querySelector('#gratuity')
+    const total = document.querySelector('#total')
+    const euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
+
+    function money(cents) {
+      return euros.format(cents / 100)
+    }
+
+    function updateSplit() {
+      if (!bill.validity.valid) {
+        share.value = '—'
+        subtotal.textContent = '—'
+        gratuity.textContent = '—'
+        total.textContent = '—'
+        summary.textContent = 'Enter a bill from €0 to €10,000.'
+        return
+      }
+
+      const billCents = Math.round(bill.valueAsNumber * 100)
+      const people = Number(form.elements.people.value)
+      const tipPercent = Number(form.elements.tip.value)
+      const tipCents = Math.round(billCents * tipPercent / 100)
+      const totalCents = billCents + tipCents
+      const evenlyDivisible = totalCents % people === 0
+
+      share.value = money(Math.round(totalCents / people))
+      summary.textContent = evenlyDivisible
+        ? `${people} people, ${tipPercent}% tip`
+        : `${people} people, ${tipPercent}% tip. Shares may differ by 1¢.`
+      subtotal.textContent = money(billCents)
+      gratuity.textContent = money(tipCents)
+      total.textContent = money(totalCents)
+    }
+
+    form.addEventListener('input', updateSplit)
+    form.addEventListener('submit', (event) => event.preventDefault())
+    updateSplit()
+  </script>
+</body>
+</html>
