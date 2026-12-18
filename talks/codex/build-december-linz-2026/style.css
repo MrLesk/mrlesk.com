@@ -1,0 +1,187 @@
+/* Deck-level styles for the Codex Community Build Linz slides.
+   Styles for one component live in that component's own <style> block. */
+
+:root {
+  /* Motion curves: "out" settles gently, "spring" overshoots a little. */
+  --deck-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --deck-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Surfaces the white slides share. The theme's own colours start with --codex-. */
+  --deck-panel: #f5f6fb;
+  --deck-line: rgba(3, 10, 24, 0.1);
+  --deck-shadow: 0 calc(14 * var(--pt)) calc(40 * var(--pt)) rgba(20, 14, 80, 0.14);
+  --deck-green: #14a166;
+}
+
+/* Entrances: Slidev hides every slide but the current one with display: none, so a CSS
+   animation starts again each time its slide is shown. Entrances need no script. */
+
+@keyframes deck-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(16 * var(--pt)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes deck-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes deck-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* White slides: a title at the top, one component below. */
+
+.slidev-layout.default {
+  display: flex;
+  flex-direction: column;
+  padding: calc(34 * var(--pt)) calc(44 * var(--pt)) calc(44 * var(--pt));
+}
+
+.slidev-layout.default h1 {
+  margin: 0 0 calc(20 * var(--pt)) 0;
+  font-size: calc(34 * var(--pt));
+  animation: deck-rise 700ms var(--deck-ease-out) both;
+}
+
+/* Slides that one component fills from edge to edge. */
+
+.slidev-layout.full {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Cover */
+
+.slidev-layout.cover .cover-body h1 {
+  animation: deck-rise 800ms var(--deck-ease-out) both;
+}
+
+.slidev-layout.cover .cover-body p {
+  animation: deck-rise 800ms var(--deck-ease-out) 200ms both;
+}
+
+/* The date stands close under the hosts' line, in the text colour. */
+.slidev-layout.cover .cover-body p.cover-date {
+  margin-top: calc(10 * var(--pt));
+  color: var(--codex-fg);
+  font-weight: 500;
+  animation-delay: 350ms;
+}
+
+.slidev-layout.cover .cover-footer {
+  animation: deck-rise 800ms var(--deck-ease-out) 500ms both;
+}
+
+.slidev-layout.cover .cover-hero {
+  animation: deck-rise 900ms var(--deck-ease-out) 100ms both;
+}
+
+.slidev-layout.cover .cover-hero img {
+  animation: cover-logo-float 6s ease-in-out infinite;
+}
+
+@keyframes cover-logo-float {
+  0%,
+  100% {
+    translate: 0 calc(-4 * var(--pt));
+  }
+  50% {
+    translate: 0 calc(4 * var(--pt));
+  }
+}
+
+/* Stage cues on full-bleed gradient slides. Use .slidev-layout specificity so Slidev resets
+   never collapse the top spacing below BigLine. */
+
+.slidev-layout .handoff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--pt));
+  margin: calc(40 * var(--pt)) auto 0 auto;
+  padding: calc(12 * var(--pt)) calc(24 * var(--pt));
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(calc(14 * var(--pt)));
+  box-shadow: 0 calc(10 * var(--pt)) calc(28 * var(--pt)) rgba(20, 14, 80, 0.18);
+  font-size: calc(16.5 * var(--pt));
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.96);
+  animation: deck-rise 800ms var(--deck-ease-out) 650ms both;
+}
+
+.slidev-layout .handoff-dot {
+  width: calc(8 * var(--pt));
+  height: calc(8 * var(--pt));
+  border-radius: 50%;
+  background: #8ef0b5;
+  box-shadow: 0 0 0 0 rgba(142, 240, 181, 0.7);
+  animation: handoff-pulse 2s ease-out infinite;
+}
+
+@keyframes handoff-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(142, 240, 181, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 calc(8 * var(--pt)) rgba(142, 240, 181, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(142, 240, 181, 0);
+  }
+}
+
+.slidev-layout .stage-note {
+  margin: calc(28 * var(--pt)) 0 0 0;
+  font-size: calc(20 * var(--pt));
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  animation: deck-rise 800ms var(--deck-ease-out) 650ms both;
+}
+
+/* Closing slide: centered message on the aurora stage. */
+
+.closing-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.closing-stage-body {
+  position: relative;
+  max-width: calc(780 * var(--pt));
+  padding: 0 calc(44 * var(--pt));
+  text-align: center;
+}
+
+/* People who ask their computer for less motion. */
+
+@media (prefers-reduced-motion: reduce) {
+  .slidev-layout *,
+  .slidev-layout *::before,
+  .slidev-layout *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
