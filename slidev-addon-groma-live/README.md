@@ -162,5 +162,3 @@ repaint each commit in place.
 - One iframe per Groma origin: every Groma page holds a live `/events` stream and browsers cap connections.
 - The camera flights need the embedding hook in Groma (`src/viewers/web/embedding.ts`). A Groma
   without it still works; the iframe reloads on each click instead.
-- Deploying through the repository Dockerfile needs this folder copied next to the talk, since the
-  addon path is relative.

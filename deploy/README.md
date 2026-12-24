@@ -1,81 +1,51 @@
 # Static site deployment
 
-The Raspberry Pi never builds this repository. GitHub Actions builds Astro and
-only the talks affected by a change, assembles a complete static archive, and
-publishes it as a `site-*` GitHub Release.
+GitHub Actions builds the site and Coolify deploys it. The Raspberry Pi never
+compiles this repository and nothing on it polls for updates.
 
-The Pi pulls rather than accepting an inbound deployment:
+1. A push to `main` runs `.github/workflows/publish-static-site.yml`. It builds
+   Astro and only the talks affected by the change, on top of the previous
+   `site-*` GitHub Release.
+2. `scripts/prepare-image.ts` turns the result into `ghcr.io/mrlesk/mrlesk.com`,
+   an Nginx image with one layer per talk. A deployment downloads only the
+   layers that changed.
+3. The workflow commits a one-line `Dockerfile`, pinned to that image's digest,
+   to the `deploy` branch. This happens last, so Coolify never sees a version
+   that is not ready.
+4. GitHub notifies Coolify about the push to `deploy`. Coolify starts the new
+   container, waits for its health check, and then removes the old one.
 
-1. `mrlesk-site-update.timer` checks the public GitHub Releases API every five minutes.
-2. The updater downloads the archive and checksum into a temporary directory.
-3. It validates the checksum, archive paths, release metadata, site, and every talk.
-4. It moves the release under `/srv/mrlesk/releases/` and atomically switches the
-   `/srv/mrlesk/current` symlink.
-5. It keeps only `current` and `previous`.
+Do not edit the `deploy` branch or merge it into `main`.
 
-Nginx is the only application container. It serves `/srv/mrlesk/current` and has
-a generic fallback for any `/talks/<group>/<talk>/` route, so adding a talk does
-not require a new Dockerfile, container, or Nginx location.
+## Coolify application settings
 
-## Before the first push
+| Setting | Value |
+| --- | --- |
+| Repository / branch | `MrLesk/mrlesk.com` / `deploy` |
+| Build pack | Dockerfile |
+| Base directory / Dockerfile location | `/` / `/Dockerfile` |
+| Domain | `https://mrlesk.com` |
+| Ports exposes | `80` |
+| Port mappings | empty; a mapping disables rolling updates |
+| Auto deploy | on |
 
-Disable the existing Coolify application's Git push auto-deploy. Its old root
-Dockerfile still compiles every deck on the Pi and must not be triggered during
-the migration.
+The GitHub repository needs a webhook for `push` events that points to
+`https://pi.mrlesk.com/webhooks/source/github/events/manual`, with content type
+`application/json` and the secret from the application's **Webhooks** page.
 
-The workflow explicitly grants its `GITHUB_TOKEN` `contents: write` so it can
-create Releases. If an organization policy forbids write-capable workflow
-tokens, that policy must allow this repository before the publish job can run.
-
-## Install the pull updater on the Pi
-
-From a checkout on the Pi:
-
-```sh
-sudo deploy/pi/install.sh
-systemctl list-timers mrlesk-site-update.timer
-```
-
-The repository is public, so the updater needs no GitHub credential and the Pi
-needs no inbound port. For a private repository, put a fine-grained read-only
-token in `/etc/default/mrlesk-site-update` as `GITHUB_TOKEN=...`.
-
-## Create the Nginx service in Coolify
-
-Create one **Docker Compose / Empty** resource in Coolify and use the contents of
-`deploy/pi/docker-compose.yml`. The service only pulls the small official Nginx
-image; it has no build step. The same file is installed at
-`/etc/mrlesk/docker-compose.yml` for non-Coolify recovery:
-
-```sh
-docker compose -f /etc/mrlesk/docker-compose.yml up -d
-```
-
-Do not start it until the first GitHub Release has been downloaded, because the
-`current` symlink does not exist before then. The first matching push performs a
-complete build automatically; the manual `full_rebuild` workflow is also
-available. Then either wait five minutes or trigger:
-
-```sh
-sudo systemctl start mrlesk-site-update.service
-readlink -f /srv/mrlesk/current
-```
-
-After `curl http://127.0.0.1:8321/healthz` and the public site both work, remove
-the old build-based Coolify application.
+The Cloudflare tunnel must send `mrlesk.com` to Coolify's proxy
+(`https://localhost:443`), like the other `mrlesk.com` subdomains. The container
+package on GitHub must be public, because the Pi pulls it without credentials.
 
 ## Add another talk
 
-Add one entry to `deploy/talks.json`. `source` is the talk directory, `target` is
-its public directory, `base` is its URL with leading and trailing slashes, and
-`watch` lists shared theme directories that should rebuild it. Changing the
-manifest intentionally causes one complete release build.
+Add one entry to the end of `deploy/talks.json`. `source` is the talk directory,
+`target` is its public directory, `base` is its URL with leading and trailing
+slashes, and `watch` lists shared theme directories that should rebuild it.
+Changing the manifest intentionally causes one complete release build. Adding
+the entry at the end keeps the existing talk layers reusable.
 
 ## Roll back
 
-```sh
-sudo /usr/local/libexec/mrlesk/rollback-site
-```
-
-Rollback swaps `current` and `previous` atomically. The next timer run will move
-forward to the newest GitHub Release again.
+Use **Rollback** in the Coolify application to return to an image that is still
+on the Pi. For an older version, revert the commit on the `deploy` branch.
