@@ -28,10 +28,19 @@ tunnel sends `mrlesk.com`.
 
 ### Deploy automatically
 
-Without this, press **Deploy** in Coolify after a build. To deploy on every
-build, turn on auto deploy and add a GitHub webhook for `push` events that points
-to `https://pi.mrlesk.com/webhooks/source/github/events/manual`, with content
-type `application/json` and the secret from the application's **Webhooks** page.
+Coolify is behind a Cloudflare login, so GitHub webhooks cannot reach it.
+Instead, the workflow's `deploy` job joins the Tailscale network and calls
+Coolify's deploy API. It needs:
+
+- A Tailscale OpenID Connect credential for GitHub with the subject
+  `repo:MrLesk/mrlesk.com:ref:refs/heads/main`, the `auth_keys` write scope, and
+  `tag:ci`. The access rules must allow `tag:ci` to reach only port 8000 on the Pi.
+- Repository variables `TS_CLIENT_ID`, `TS_AUDIENCE`, `COOLIFY_HOST` (the Pi's
+  Tailscale address), and `COOLIFY_APP_UUID`. None of them is secret.
+- Repository secret `COOLIFY_TOKEN`: a Coolify API token with only the `deploy`
+  permission. API access must be on in Coolify's settings.
+
+Without `TS_CLIENT_ID` the job is skipped. Press **Deploy** in Coolify instead.
 
 ## Add another talk
 
