@@ -17,9 +17,11 @@ on:
       - slidev-theme-codex/**
       - slidev-theme-codex-dark/**
       - slidev-theme-penguin
+      - deploy/nginx.conf
       - deploy/talks.json
       - scripts/assemble-site-release.ts
       - scripts/release-plan.ts
+      - scripts/prepare-image.ts
   workflow_dispatch:
     inputs:
       full_rebuild:
@@ -30,6 +32,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
 
 concurrency:
   group: static-site-release
@@ -223,7 +226,7 @@ jobs:
           cat > release-notes.md <<EOF
           Static mrlesk.com release for commit ${GITHUB_SHA}.
 
-          Built by GitHub Actions. The Raspberry Pi downloads and activates this archive; it does not compile the project.
+          Built by GitHub Actions. The next build starts from this archive. Coolify deploys the matching container image.
           EOF
 
           gh release create "$RELEASE_TAG" \
@@ -233,6 +236,76 @@ jobs:
             mrlesk-site.tar.gz \
             mrlesk-site.tar.gz.sha256 \
             release.json
+
+      - name: Prepare the container image
+        run: bun scripts/prepare-image.ts
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      # The image only copies files, so building for the Pi needs no emulation.
+      # Reusing the previous image as cache keeps unchanged talks as identical layers.
+      - name: Publish the container image
+        id: image
+        uses: docker/build-push-action@v7
+        with:
+          context: image
+          platforms: linux/arm64
+          push: true
+          provenance: false
+          tags: |
+            ghcr.io/mrlesk/mrlesk.com:latest
+            ghcr.io/mrlesk/mrlesk.com:${{ needs.plan.outputs.release_tag }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=registry,ref=ghcr.io/mrlesk/mrlesk.com:latest
+          cache-to: type=inline
+
+      # Coolify watches this branch. Pushing here only after the image exists
+      # means it can never deploy a version that is not ready.
+      - name: Tell Coolify to deploy the image
+        env:
+          IMAGE: ghcr.io/mrlesk/mrlesk.com@${{ steps.image.outputs.digest }}
+          RELEASE_TAG: ${{ needs.plan.outputs.release_tag }}
+        run: |
+          if git ls-remote --exit-code --heads origin coolify; then
+            git fetch --depth=1 origin coolify
+            git worktree add -B coolify ../coolify FETCH_HEAD
+          else
+            git worktree add --orphan -b coolify ../coolify
+          fi
+
+          cd ../coolify
+          mkdir -p deploy/pi
+          cat > deploy/pi/docker-compose.yml <<EOF
+          # Written by the "Publish static site" workflow. Do not edit.
+          # ${RELEASE_TAG}
+          services:
+            site:
+              image: ${IMAGE}
+              restart: unless-stopped
+              ports:
+                # The Cloudflare tunnel sends mrlesk.com to this port.
+                - "127.0.0.1:8321:80"
+              healthcheck:
+                test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/healthz"]
+                interval: 30s
+                timeout: 5s
+                retries: 3
+                start_period: 5s
+          EOF
+
+          git add deploy/pi/docker-compose.yml
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Deploy ${RELEASE_TAG}"
+          git -C "$GITHUB_WORKSPACE" push origin coolify
 
       - name: Retain the newest two GitHub releases
         env:

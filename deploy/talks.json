@@ -5,8 +5,10 @@
     "watch": [
       "astro.config.mjs",
       "bun.lock",
+      "deploy/nginx.conf",
       "package.json",
       "public/**",
+      "scripts/prepare-image.ts",
       "src/**"
     ]
   },
