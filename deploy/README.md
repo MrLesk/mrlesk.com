@@ -9,33 +9,29 @@ compiles this repository and nothing on it polls for updates.
 2. `scripts/prepare-image.ts` turns the result into `ghcr.io/mrlesk/mrlesk.com`,
    an Nginx image with one layer per talk. A deployment downloads only the
    layers that changed.
-3. The workflow commits a one-line `Dockerfile`, pinned to that image's digest,
-   to the `deploy` branch. This happens last, so Coolify never sees a version
-   that is not ready.
-4. GitHub notifies Coolify about the push to `deploy`. Coolify starts the new
-   container, waits for its health check, and then removes the old one.
+3. The workflow writes `deploy/pi/docker-compose.yml`, pinned to that image's
+   digest, to the `coolify` branch. This happens last, so Coolify never sees a
+   version that is not ready.
+4. Coolify deploys the `coolify` branch. It downloads the image first and then
+   replaces the container, so the site is away for a few seconds.
 
-Do not edit the `deploy` branch or merge it into `main`.
+Do not edit the `coolify` branch or merge it into `main`.
 
 ## Coolify application settings
 
-| Setting | Value |
-| --- | --- |
-| Repository / branch | `MrLesk/mrlesk.com` / `deploy` |
-| Build pack | Dockerfile |
-| Base directory / Dockerfile location | `/` / `/Dockerfile` |
-| Domain | `https://mrlesk.com` |
-| Ports exposes | `80` |
-| Port mappings | empty; a mapping disables rolling updates |
-| Auto deploy | on |
+The application uses the Docker Compose build pack with base directory
+`/deploy/pi`, compose file `/docker-compose.yml`, and branch `coolify`.
 
-The GitHub repository needs a webhook for `push` events that points to
-`https://pi.mrlesk.com/webhooks/source/github/events/manual`, with content type
-`application/json` and the secret from the application's **Webhooks** page.
+The container package on GitHub must be public, because the Pi pulls it without
+credentials. The container listens on `127.0.0.1:8321`, where the Cloudflare
+tunnel sends `mrlesk.com`.
 
-The Cloudflare tunnel must send `mrlesk.com` to Coolify's proxy
-(`https://localhost:443`), like the other `mrlesk.com` subdomains. The container
-package on GitHub must be public, because the Pi pulls it without credentials.
+### Deploy automatically
+
+Without this, press **Deploy** in Coolify after a build. To deploy on every
+build, turn on auto deploy and add a GitHub webhook for `push` events that points
+to `https://pi.mrlesk.com/webhooks/source/github/events/manual`, with content
+type `application/json` and the secret from the application's **Webhooks** page.
 
 ## Add another talk
 
@@ -47,5 +43,4 @@ the entry at the end keeps the existing talk layers reusable.
 
 ## Roll back
 
-Use **Rollback** in the Coolify application to return to an image that is still
-on the Pi. For an older version, revert the commit on the `deploy` branch.
+Revert the latest commit on the `coolify` branch and deploy it in Coolify.

@@ -274,26 +274,38 @@ jobs:
           IMAGE: ghcr.io/mrlesk/mrlesk.com@${{ steps.image.outputs.digest }}
           RELEASE_TAG: ${{ needs.plan.outputs.release_tag }}
         run: |
-          if git ls-remote --exit-code --heads origin deploy; then
-            git fetch --depth=1 origin deploy
-            git worktree add -B deploy ../coolify FETCH_HEAD
+          if git ls-remote --exit-code --heads origin coolify; then
+            git fetch --depth=1 origin coolify
+            git worktree add -B coolify ../coolify FETCH_HEAD
           else
-            git worktree add --orphan -b deploy ../coolify
+            git worktree add --orphan -b coolify ../coolify
           fi
 
           cd ../coolify
-          cat > Dockerfile <<EOF
+          mkdir -p deploy/pi
+          cat > deploy/pi/docker-compose.yml <<EOF
           # Written by the "Publish static site" workflow. Do not edit.
           # ${RELEASE_TAG}
-          FROM ${IMAGE}
-          HEALTHCHECK --interval=10s --timeout=5s --start-period=5s --retries=3 CMD wget --quiet --tries=1 --spider http://127.0.0.1/healthz
+          services:
+            site:
+              image: ${IMAGE}
+              restart: unless-stopped
+              ports:
+                # The Cloudflare tunnel sends mrlesk.com to this port.
+                - "127.0.0.1:8321:80"
+              healthcheck:
+                test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/healthz"]
+                interval: 30s
+                timeout: 5s
+                retries: 3
+                start_period: 5s
           EOF
 
-          git add Dockerfile
+          git add deploy/pi/docker-compose.yml
           git -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Deploy ${RELEASE_TAG}"
-          git -C "$GITHUB_WORKSPACE" push origin deploy
+          git -C "$GITHUB_WORKSPACE" push origin coolify
 
       - name: Retain the newest two GitHub releases
         env:
