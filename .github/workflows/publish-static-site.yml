@@ -319,3 +319,36 @@ jobs:
           for tag in "${old_tags[@]}"; do
             gh release delete "$tag" --cleanup-tag --yes
           done
+
+  deploy:
+    needs: assemble
+    # Without !cancelled(), GitHub skips this job whenever a build job was skipped.
+    # Until the repository variables exist, versions are deployed from Coolify by hand.
+    if: >-
+      !cancelled() &&
+      needs.assemble.result == 'success' &&
+      vars.TS_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      # Tailscale trusts this repository's main branch, so there is no key to store.
+      # Its access rules let tag:ci reach only Coolify's port.
+      - uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ vars.TS_CLIENT_ID }}
+          audience: ${{ vars.TS_AUDIENCE }}
+          tags: tag:ci
+          ping: ${{ vars.COOLIFY_HOST }}
+
+      - name: Ask Coolify to deploy
+        env:
+          COOLIFY_HOST: ${{ vars.COOLIFY_HOST }}
+          COOLIFY_APP_UUID: ${{ vars.COOLIFY_APP_UUID }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 30 \
+            --retry 3 --retry-connrefused \
+            --request POST \
+            --header "Authorization: Bearer ${COOLIFY_TOKEN}" \
+            "http://${COOLIFY_HOST}:8000/api/v1/deploy?uuid=${COOLIFY_APP_UUID}"
