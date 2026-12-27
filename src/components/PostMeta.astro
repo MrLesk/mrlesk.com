@@ -1,0 +1,41 @@
+---
+import Calendar from "../assets/phosphor/calendar-blank.svg";
+import Clock from "../assets/phosphor/clock.svg";
+import { formatDate } from "../lib/date";
+import { estimateReadingTime } from "../lib/reading-time";
+
+interface Props {
+  dateISO: string;
+  body?: string;
+}
+
+const { dateISO, body } = Astro.props;
+---
+
+<div class="post-meta">
+  <time datetime={dateISO}><Calendar aria-hidden="true" />{formatDate(dateISO)}</time>
+  <span><Clock aria-hidden="true" />{estimateReadingTime(body)} min read</span>
+</div>
+
+<style>
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45em 1.35em;
+    font-size: clamp(0.9375rem, 1.32vw, 1.08rem);
+    font-weight: 600;
+  }
+
+  time, span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    white-space: nowrap;
+  }
+
+  svg {
+    width: 1.2em;
+    height: 1.2em;
+    color: var(--link);
+  }
+</style>

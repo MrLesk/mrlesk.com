@@ -1,82 +1,49 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import { estimateReadingTime } from "../../lib/reading-time";
 import { getCollection, render } from "astro:content";
-import "../../styles/wall.css";
+import type { InferGetStaticPropsType } from "astro";
+import ArrowLeft from "../../assets/phosphor/arrow-left.svg";
+import PostMeta from "../../components/PostMeta.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/blog-article.css";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getCollection("blog", ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.map((post) => ({
-    params: { slug: post.id.replace(/\\.md$/, "") },
+    params: { slug: post.id },
     props: { post },
   }));
 }
 
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { post } = Astro.props;
-
-const toLocalDate = (isoDate) => {
-  const [year, month, day] = isoDate.split("-").map(Number);
-  return new Date(year, month - 1, day);
-};
-
-const formatDateLabel = (isoDate) =>
-  new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(toLocalDate(isoDate));
-
 const { Content } = await render(post);
-const slug = post.id.replace(/\\.md$/, "");
-const dateLabel = formatDateLabel(post.data.dateISO);
-const readingTime = estimateReadingTime(post.body);
-const tags = post.data.tags ?? [];
-
-const pageTitle = `${post.data.title} — Alex Gavrilescu`;
-const description = post.data.summary;
-const canonical = `https://mrlesk.com/blog/${slug}`;
+const { title, subtitle, summary, dateISO, tags, ogImage } = post.data;
+const canonical = new URL(`/blog/${post.id}/`, Astro.site).href;
 const og = {
   type: "article",
-  title: post.data.title,
-  description,
+  title,
+  description: summary,
   url: canonical,
-  image: post.data.ogImage
-    ? new URL(post.data.ogImage, Astro.site).toString()
-    : new URL("/content/ai-autonomy.svg", Astro.site).toString(),
+  image: new URL(ogImage ?? "/content/ai-autonomy.svg", Astro.site).href,
 };
 ---
 
-<BaseLayout title={pageTitle} description={description} canonical={canonical} og={og}>
-  <div class="bg-grain bg-grain-tight">
-    <main class="post">
-      <nav class="post-nav" aria-label="Blog">
-        <a class="post-back" href="/blog">Back to blog</a>
-      </nav>
+<BaseLayout title={`${title} — Alex Gavrilescu`} description={summary} {canonical} {og}>
+  <main class="post">
+    <article>
       <header class="post-header">
-        <div class="post-heading">
-          <h1 class="post-title">{post.data.title}</h1>
-          <div class="post-intro">
-            {post.data.subtitle ? (
-              <p class="post-subtitle">{post.data.subtitle}</p>
-            ) : null}
-            <p class="post-summary">{post.data.summary}</p>
-          </div>
-          <div class="post-meta">
-            <span class="pill">{dateLabel}</span>
-            <span class="pill">{readingTime} min read</span>
-            {tags.map((tag) => (
-              <span class="pill pill-tag">{tag}</span>
-            ))}
-          </div>
-        </div>
+        <a class="post-back" href="/blog/"><ArrowLeft aria-hidden="true" />Back to blog</a>
+        <h1 class="marked">{title}</h1>
+        {subtitle && <p>{subtitle}</p>}
+        <PostMeta {dateISO} body={post.body} />
       </header>
-      <article class="post-content">
+      <div class="post-content">
         <Content />
-      </article>
-      <footer class="post-footer">
-        <a class="post-back" href="/blog">Back to blog</a>
-      </footer>
-    </main>
-  </div>
+      </div>
+      <div class="post-end">
+        <a class="post-back" href="/blog/"><ArrowLeft aria-hidden="true" />Back to blog</a>
+        {tags && tags.length > 0 && <p>{tags.join(" · ")}</p>}
+      </div>
+    </article>
+  </main>
 </BaseLayout>

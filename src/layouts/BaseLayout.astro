@@ -1,15 +1,16 @@
 ---
 import "../styles/main.css";
 
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const blogCurrent = path === "/blog/" ? "page" : path.startsWith("/blog/") ? "location" : undefined;
+
 const {
   title,
   description,
   colorScheme = "light",
-  themeColor,
-  canonical,
+  canonical = new URL(path, Astro.site).href,
   og,
   lang = "en",
-  bodyClass,
 } = Astro.props;
 ---
 
@@ -20,11 +21,12 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content={colorScheme} />
-    {themeColor ? <meta name="theme-color" content={themeColor} /> : null}
+    <meta name="theme-color" content="#fcf8f2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {canonical ? <link rel="canonical" href={canonical} /> : null}
+    <link rel="canonical" href={canonical} />
+    <link rel="ai-catalog" href="/ai-catalog.json" />
     {og?.type ? <meta property="og:type" content={og.type} /> : null}
     {og?.title ? <meta property="og:title" content={og.title} /> : null}
     {og?.description ? <meta property="og:description" content={og.description} /> : null}
@@ -37,16 +39,32 @@ const {
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="/talks/virgil.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
     <slot name="head" />
   </head>
-  <body class={bodyClass}>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="Alex Gavrilescu home">
+        <img src="/mrlesk-logo.svg" alt="MrLesk" width="1715" height="320" />
+      </a>
+      <nav aria-label="Primary">
+        <a href={path === "/" ? "#projects" : "/#projects"}>Projects</a>
+        <a href="/blog/" aria-current={blogCurrent}>Blog</a>
+        <a href="/talks/" aria-current={path === "/talks/" ? "page" : undefined}>Talks</a>
+        <a class="profile" href="https://github.com/MrLesk" rel="me noopener" target="_blank">
+          <img src="/home/github.svg" alt="" width="98" height="96" />
+          <span>GitHub</span>
+        </a>
+        <a class="profile" href="https://www.linkedin.com/in/alexandrugavrilescu" rel="me noopener" target="_blank">
+          <img src="/home/linkedin.png" alt="" width="635" height="540" />
+          <span>LinkedIn</span>
+        </a>
+      </nav>
+    </header>
     <slot />
+    <footer>
+      <span>© {new Date().getFullYear()} Alex Gavrilescu</span>
+      <a href="https://codex-events.com/" target="_blank" rel="noopener">Codex Events</a>
+      <a href="https://x.com/mrlesk" target="_blank" rel="me noopener" aria-label="X (Twitter)">X</a>
+    </footer>
   </body>
 </html>

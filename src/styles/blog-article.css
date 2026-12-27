@@ -1,227 +1,131 @@
 .post {
-  width: 100%;
-  min-width: 0;
-  max-width: 920px;
-  margin: 0 auto;
-  display: grid;
-  gap: 40px;
+  max-width: 55rem;
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vw, 3rem) 1.25rem;
+  overflow-wrap: anywhere;
 }
 
-.post > * {
-  min-width: 0;
+.post-header, .post-end, .post-content > * {
+  max-width: 44rem;
+  margin-inline: auto;
 }
 
-.bg-grain.bg-grain-tight {
-  padding: clamp(12px, 3.5vw, 36px) clamp(24px, 7vw, 88px)
-    clamp(48px, 8vw, 100px);
+.post-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  min-height: 44px;
+  font-size: 1.0625rem;
+}
+
+.post-back svg {
+  width: 1.25em;
+  height: 1.25em;
 }
 
 .post-header {
-  display: grid;
-  gap: 14px;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-.post-title {
-  margin: 0;
-  font-size: clamp(30px, 3.6vw, 48px);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--ink-soft);
+.post h1 {
+  display: block;
+  margin-block: 0.25em 0.6em;
+  font-size: clamp(2.1rem, 4.25vw, 3.2rem);
+  text-wrap: balance;
 }
 
-.post-heading {
-  position: relative;
-  display: grid;
-  gap: 12px;
-  width: 100%;
-  min-width: 0;
-  padding: clamp(16px, 3vw, 22px);
-  border-radius: calc(var(--radius) - 8px);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.96),
-    rgba(247, 244, 234, 0.9)
-  );
-  border: 1px solid rgba(62, 81, 102, 0.1);
-  box-shadow: 0 14px 28px -24px rgba(34, 48, 61, 0.4);
+.post h1::after {
+  top: calc(100% - 0.68em);
+  width: 4.2em;
 }
 
-.post-intro {
-  display: grid;
-  gap: 8px;
-  max-width: 70ch;
-}
-
-.post-subtitle {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-.post-summary {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 0.98rem;
-  line-height: 1.7;
-  font-weight: 400;
-}
-
-.post-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 0;
-  max-width: 70ch;
-  margin-bottom: 2px;
-}
-
-.post-meta .pill {
-  padding: 6px 11px;
-  font-size: 0.76rem;
-  letter-spacing: 0.015em;
-  background: rgba(52, 211, 153, 0.1);
-  border-color: rgba(31, 156, 115, 0.22);
-  color: rgba(31, 156, 115, 0.9);
-}
-
-.post-meta .pill::before {
-  width: 5px;
-  height: 5px;
+.post-header p {
+  margin-bottom: 1em;
 }
 
 .post-content {
-  --article-ink: #40556a;
-  --article-ink-strong: #31475a;
-  --article-heading: #395268;
-  --article-muted: #62758a;
-  --article-link: #007f59;
+  font: 400 clamp(1.04rem, 1.55vw, 1.125rem) / 1.72 system-ui, sans-serif;
+  color: #293f50;
+}
 
-  min-width: 0;
-  color: var(--article-ink);
-  font-size: clamp(1.02rem, 1.1vw, 1.08rem);
-  font-weight: 400;
-  line-height: 1.76;
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) + 6px);
-  padding: clamp(28px, 4vw, 42px);
-  box-shadow: var(--shadow);
+.post-content h2, .post-content h3 {
+  margin-block: 1.4em 0.45em;
+  color: var(--ink);
+  font-family: "Baloo 2", system-ui, sans-serif;
+  text-wrap: pretty;
 }
 
 .post-content h2 {
-  margin: 28px 0 12px;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.12;
-  letter-spacing: 0;
-  color: var(--article-heading);
-  font-weight: 800;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
 }
 
 .post-content h3 {
-  margin: 20px 0 10px;
-  font-size: 1.1rem;
-  line-height: 1.25;
-  text-transform: uppercase;
-  letter-spacing: 0.045em;
-  color: var(--article-muted);
-  font-weight: 800;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
 }
 
-.post-content p {
-  margin: 0 0 16px;
-  color: var(--article-ink);
-  font-size: inherit;
-  font-weight: 400;
-  line-height: inherit;
+.post-content > :first-child {
+  margin-top: 1.85rem;
 }
 
-.post-content ul,
-.post-content ol {
-  margin: 0 0 16px 20px;
-  padding: 0;
-  color: var(--article-ink);
-  font-size: inherit;
-  font-weight: 400;
-  line-height: inherit;
+.post-content p, .post-content ul, .post-content ol {
+  margin-bottom: 1em;
+}
+
+.post-content ul, .post-content ol {
+  padding-left: 1.4em;
+}
+
+.post-content li + li {
+  margin-top: 0.45em;
+}
+
+.post-content li::marker {
+  color: var(--link);
+}
+
+.post-content a {
+  font-weight: 600;
+}
+
+.post-content p:has(> img:only-child) {
+  max-width: 100%;
+  margin-block: 1.75em;
 }
 
 .post-content img {
   display: block;
-  max-width: min(100%, 720px);
+  margin-inline: auto;
+  max-width: 100%;
   height: auto;
-  margin: 24px auto;
-}
-
-.post-content li {
-  margin-bottom: 7px;
-}
-
-.post-content strong {
-  color: var(--article-ink-strong);
-  font-weight: 700;
-}
-
-.post-content hr {
-  border: none;
-  border-top: 1px dashed var(--border);
-  margin: 24px 0;
-}
-
-.post-content a {
-  color: var(--article-link);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: rgba(0, 209, 131, 0.55);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
-}
-
-.post-content code {
-  overflow-wrap: anywhere;
+  border-radius: 0.4rem;
 }
 
 .post-content :not(pre) > code {
-  padding: 0.08em 0.32em;
-  border-radius: 6px;
-  background: rgba(0, 209, 131, 0.1);
-  color: var(--article-ink-strong);
-  font-size: 0.9em;
-  font-weight: 600;
+  padding: 0.08em 0.25em;
+  border-radius: 0.2em;
+  background: #e6f1e9;
+  font-size: 0.95em;
 }
 
 .post-content pre {
-  max-width: 100%;
+  padding: 1em;
   overflow-x: auto;
-  padding: 16px;
-  border-radius: calc(var(--radius) - 10px);
-  background: rgba(11, 18, 32, 0.04);
 }
 
-.post-content pre code {
-  overflow-wrap: normal;
-  white-space: pre;
+.post-content hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
 }
 
-@media (max-width: 640px) {
-  .bg-grain.bg-grain-tight {
-    padding: 12px 10px 56px;
-  }
-
-  .post {
-    gap: 20px;
-  }
-
-  .post-heading {
-    padding: 16px;
-  }
-
-  .post-content {
-    padding: 16px;
-  }
-
-  .post-content h2:first-child {
-    margin-top: 0;
-  }
+.post-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
 }

@@ -99,7 +99,7 @@ A concrete example from Backlog.md itself: [BACK-270](https://github.com/MrLesk/
 
 That's what the task gives me. It points me straight at the thing that matters, instead of staring at a diff and hoping I catch it.
 
-There are really two ways to work with an agent here, and I wrote about them in [Steer vs Delegate](/blog/steer-vs-delegate). You can **steer** it: pair program, set the goal together, review the plan, and let it write the code while you know exactly what to expect. Or you can **delegate**: let it write thousands of lines while you check the task instead of the code, and use it to decide which tests and risky files actually deserve a closer look.
+There are really two ways to work with an agent here, and I wrote about them in [Steer vs Delegate](/blog/steer-vs-delegate/). You can **steer** it: pair program, set the goal together, review the plan, and let it write the code while you know exactly what to expect. Or you can **delegate**: let it write thousands of lines while you check the task instead of the code, and use it to decide which tests and risky files actually deserve a closer look.
 Backlog.md is what makes delegation reviewable.
 
 You probably don't need any of this for one-off prompts, small bug fixes, or when you're pair-programming closely with the agent. It starts to matter when you delegate bigger multi-step work, run a few agents in parallel, or come back a week later and have to figure out what happened.

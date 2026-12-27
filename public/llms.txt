@@ -1,0 +1,9 @@
+# Alex Gavrilescu (MrLesk)
+
+> Alex Gavrilescu is an engineering lead at Greentube, an OpenAI Codex Ambassador and a co-organizer of Vienna AI Engineering.
+
+## Website
+
+- [Projects](https://mrlesk.com/#projects) — Open-source tools for working with AI agents and the browser game Block & Horde.
+- [Blog](https://mrlesk.com/blog/) — Articles on software engineering, coding agents and Backlog.md.
+- [Talks](https://mrlesk.com/talks/) — Conference and meetup slides, recordings and talk descriptions.

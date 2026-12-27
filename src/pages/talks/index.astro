@@ -1,135 +1,80 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
-import "../../styles/wall.css";
+import CaretDown from "../../assets/phosphor/caret-down.svg";
+import Play from "../../assets/phosphor/play-circle.svg";
+import ProjectorScreen from "../../assets/phosphor/projector-screen.svg";
+import CollectionHeader from "../../components/CollectionHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate } from "../../lib/date";
 import "../../styles/talks.css";
 
-const pageTitle = "Talks — Alex Gavrilescu";
-const description = "A visual wall of recent talks, starting with the Vienna AI Engineering series.";
+const description = "Slides and recordings from conferences, workshops and meetups.";
 
-const talksEntries = await getCollection("talks");
+// Publish one day before the event. In development, preview the full schedule.
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+const entries = await getCollection("talks", ({ data }) =>
+  import.meta.env.DEV || new Date(`${data.dateISO}T00:00:00`) <= tomorrow,
+);
+entries.sort((a, b) => b.data.dateISO.localeCompare(a.data.dateISO));
 
-// Interpret YYYY-MM-DD strings in local time so we don't surface talks a day early.
-const toLocalDate = (isoDate) => {
-  const [year, month, day] = isoDate.split("-").map(Number);
-  return new Date(year, month - 1, day);
-};
-
-const formatDateLabel = (isoDate) =>
-  new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(toLocalDate(isoDate));
-
-const today = new Date();
-const todayLocal = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-const tomorrowLocal = new Date(todayLocal);
-tomorrowLocal.setDate(todayLocal.getDate() + 1);
-
-const isDev = import.meta.env.DEV;
-
+// Keep a single description for repeat talks, with each event's own links.
+const byTitle = Map.groupBy(entries, (entry) => entry.data.title);
 const talks = await Promise.all(
-  talksEntries.map(async (entry) => {
-    const { Content } = await render(entry);
-    return {
-      ...entry.data,
-      Content,
-      dateLabel: formatDateLabel(entry.data.dateISO),
-    };
+  Array.from(byTitle, async ([title, events]) => {
+    const latest = events[0];
+    const { Content } = await render(latest);
+    return { title, events, Content, tagline: events.length === 1 && latest.data.tagline };
   }),
 );
-
-const filteredTalks = talks
-  .sort((a, b) => toLocalDate(b.dateISO).getTime() - toLocalDate(a.dateISO).getTime())
-  // Hide future talks only in builds so local dev shows full list.
-  .filter((talk) =>
-    isDev ? true : toLocalDate(talk.dateISO).getTime() <= tomorrowLocal.getTime(),
-  );
 ---
 
-<BaseLayout title={pageTitle} description={description}>
-  <div class="bg-grain">
-    <main class="wrap">
-      <header class="wall-header">
-        <a class="wall-brand" href="/" aria-label="Alex Gavrilescu home">
-          <img
-            src="/mrlesk-logo.svg"
-            alt="MrLesk"
-            width="1715"
-            height="320"
-            loading="eager"
-            decoding="async"
-          />
-        </a>
-        <h1><span>Talk</span> Wall</h1>
-      </header>
-      <section aria-label="Talks" class="wall">
-        {filteredTalks.map((talk) => {
-          const trimmedUrl = talk.url ? talk.url.trim() : "";
-          const hasSlides = trimmedUrl.length > 0;
-          const slidesStatus = talk.slidesStatus ?? (hasSlides ? "ready" : "soon");
-          const showSlides = slidesStatus !== "none";
-          const slidesLabel = slidesStatus === "ready" ? "Slides ready" : "Slides coming soon";
-          const trimmedVideoUrl = talk.videoUrl ? talk.videoUrl.trim() : "";
-          const hasVideo = trimmedVideoUrl.length > 0;
-          const Focus = talk.Content;
-          const logo = talk.logo ?? {
-            src: "/talks/vienna-ai-engineering-logo.jpeg",
-            alt: "Vienna AI Engineering logo",
-            width: 140,
-          };
-          return (
-            <article class="card">
-              <div class="logo">
-                <img
-                  src={logo.src}
-                  alt={logo.alt}
-                  width={logo.width ?? 140}
-                  height="118"
-                  loading="lazy"
-                  style={`width: ${logo.width ?? 140}px;`}
-                />
-                <span class="logo-detail">
-                  <span class="logo-date">{talk.dateLabel}</span>
-                </span>
-              </div>
-              <div>
-                <h2>{talk.title}</h2>
-                {talk.tagline ? <p>{talk.tagline}</p> : null}
-              </div>
-              <div class="focus">
-                <Focus />
-              </div>
-              <div class="meta">
-                <span class="pill pill-event">{talk.event}</span>
-                {showSlides ? <span class="pill pill-status">{slidesLabel}</span> : null}
-              </div>
-              <div class="cta-group">
-                {showSlides ? (
-                  hasSlides ? (
-                    <a class="cta cta-link" href={trimmedUrl} target="_blank" rel="noopener noreferrer">
-                      <strong>View slides</strong>
+<BaseLayout title="Talks — Alex Gavrilescu" {description}>
+  <main>
+    <CollectionHeader title="Talks" {description} illustration="talks" />
+    {talks.map(({ title, events, Content, tagline }) => (
+      <article class="talk">
+        <div>
+          <h2>{title}</h2>
+          <details>
+            <summary aria-label={`About this talk — ${title}`}>
+              <CaretDown aria-hidden="true" />
+              About this talk
+            </summary>
+            {tagline && <p><strong>{tagline}</strong></p>}
+            <Content />
+          </details>
+        </div>
+        <ul class="appearances" role="list">
+          {events.map(({ data }) => {
+            const url = data.url?.trim();
+            const slides = url?.startsWith("/talks/") ? url.replace(/\/?$/, "/") : url;
+            const video = data.videoUrl?.trim();
+            return (
+              <li>
+                <div>
+                  <h3>{data.event.replace(/ 20\d\d$/, "")}</h3>
+                  <time datetime={data.dateISO}>{formatDate(data.dateISO)}</time>
+                </div>
+                <div class="resources">
+                  {video && (
+                    <a href={video} target="_blank" rel="noopener noreferrer" aria-label={`Video of ${title} at ${data.event}`}>
+                      <Play aria-hidden="true" />
+                      <span>Video</span>
                     </a>
-                  ) : (
-                    <span class="cta cta-status">Slides not available yet.</span>
-                  )
-                ) : null}
-                {hasVideo ? (
-                  <a
-                    class="cta cta-link cta-link-video"
-                    href={trimmedVideoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <strong>Watch video</strong>
-                  </a>
-                ) : null}
-              </div>
-            </article>
-          );
-        })}
-      </section>
-    </main>
-  </div>
+                  )}
+                  {data.slidesStatus !== "none" && (slides ? (
+                    <a href={slides} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${title} at ${data.event}`}>
+                      <ProjectorScreen aria-hidden="true" />
+                      <span>Slides</span>
+                    </a>
+                  ) : <small>Slides coming soon</small>)}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </article>
+    ))}
+  </main>
 </BaseLayout>

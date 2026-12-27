@@ -26,13 +26,13 @@ const projects = [
     name: "groma.md",
     href: "https://github.com/MrLesk/groma.md",
     description: "Maps how services and components in a codebase connect.",
-    art: "/home/groma.webp",
+    art: "groma",
     artHeight: 559,
     links: [
       {
         icon: Play,
         label: "In the loop, not in the dark",
-        href: devoxx?.data.videoUrl ?? "/talks",
+        href: devoxx?.data.videoUrl ?? "/talks/",
         detail: "Devoxx Belgium",
       },
     ],
@@ -41,12 +41,12 @@ const projects = [
     name: "Backlog.md",
     href: "https://github.com/MrLesk/Backlog.md",
     description: "A task board built from Markdown files in a Git repository.",
-    art: "/home/backlog.webp",
+    art: "backlog",
     links: [
       {
         icon: FileText,
         label: "A year of building Backlog.md",
-        href: backlogPost ? `/blog/${backlogPost.id}` : "/blog",
+        href: backlogPost ? `/blog/${backlogPost.id}/` : "/blog/",
         detail: backlogPost && `${estimateReadingTime(backlogPost.body)} min read`,
       },
     ],
@@ -55,7 +55,7 @@ const projects = [
     name: "Block & Horde",
     href: "https://blockandhorde.com/",
     description: "A browser game where players build barricades and fight waves of zombies, solo or with friends.",
-    art: "/home/block-and-horde.webp",
+    art: "block-and-horde",
     links: [
       { icon: GameController, label: "Play in your browser", href: "https://blockandhorde.com/" },
       { icon: Code, label: "How it was built", href: "https://blockandhorde.com/architecture" },
@@ -65,7 +65,7 @@ const projects = [
     name: "Agents Council",
     href: "https://github.com/MrLesk/agents-council",
     description: "Brings Codex, Claude Code and other coding agents into one group chat.",
-    art: "/home/agents-council.webp",
+    art: "agents-council",
     links: [
       { icon: Chat, label: "Getting started", href: "https://github.com/MrLesk/agents-council#quick-start" },
     ],
@@ -73,31 +73,20 @@ const projects = [
 ];
 ---
 
-<BaseLayout {title} {description} themeColor="#fcf8f2" {canonical} {og} bodyClass="home">
-  <header class="masthead">
-    <a class="brand" href="/" aria-label="Alex Gavrilescu home">
-      <img src="/mrlesk-logo.svg" alt="MrLesk" width="1715" height="320" />
-    </a>
-    <nav aria-label="Primary">
-      <a href="#projects">Projects</a>
-      <a href="/blog">Blog</a>
-      <a href="/talks">Talks</a>
-      <a class="profile" href="https://github.com/MrLesk" rel="me noopener" target="_blank">
-        <img src="/home/github.svg" alt="" width="98" height="96" />
-        <span>GitHub</span>
-      </a>
-      <a class="profile" href="https://www.linkedin.com/in/alexandrugavrilescu" rel="me noopener" target="_blank">
-        <img src="/home/linkedin.png" alt="" width="635" height="540" />
-        <span>LinkedIn</span>
-      </a>
-    </nav>
-  </header>
-
+<BaseLayout {title} {description} {canonical} {og}>
   <main>
     <section class="intro" aria-labelledby="hello">
       <div>
         <div class="greeting">
-          <img class="portrait" src="/alex.jpg" alt="Alex Gavrilescu" width="400" height="400" />
+          <img
+            class="portrait"
+            src="/alex.jpg"
+            srcset="/home/alex-240.webp 240w, /alex.jpg 400w"
+            sizes="(max-width: 46rem) min(17vw, 5rem), min(10.7vw, 8.25rem)"
+            alt="Alex Gavrilescu"
+            width="400"
+            height="400"
+          />
           <h1 id="hello">Hi, I’m <span class="marked">Alex.</span></h1>
         </div>
         <p class="lead">
@@ -110,8 +99,10 @@ const projects = [
         <p>Based in Vienna, with roots in Buzău,&nbsp;Romania, and Reggio&nbsp;Emilia,&nbsp;Italy.</p>
       </div>
       <img
-        class="vienna"
+        class="illustration vienna"
         src="/home/vienna.webp"
+        srcset="/home/vienna-720.webp 720w, /home/vienna.webp 1536w"
+        sizes="(max-width: 46rem) min(90vw, 36rem), min(53vw, 43rem)"
         alt="Home in Vienna, with stamps from Buzău, Romania, and Reggio Emilia, Italy. This site runs on a Raspberry Pi."
         width="1536"
         height="1024"
@@ -130,8 +121,10 @@ const projects = [
           </h2>
           <p>{description}</p>
           <img
-            class="project-art"
-            src={art}
+            class="illustration project-art"
+            src={`/home/${art}.webp`}
+            srcset={`/home/${art}-720.webp 720w, /home/${art}.webp 1360w`}
+            sizes="auto, (max-width: 54rem) min(90vw, 38rem), min(42vw, 34rem)"
             alt=""
             width="1360"
             height={artHeight}
@@ -151,10 +144,4 @@ const projects = [
       ))}
     </section>
   </main>
-
-  <footer>
-    <span>© {new Date().getFullYear()} Alex Gavrilescu</span>
-    <a href="https://codex-events.com/" target="_blank" rel="noopener">Codex Events</a>
-    <a href="https://x.com/mrlesk" target="_blank" rel="me noopener" aria-label="X (Twitter)">X</a>
-  </footer>
 </BaseLayout>

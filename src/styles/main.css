@@ -57,9 +57,17 @@ html {
 }
 
 body {
-  margin: 0;
-  color: var(--ink, #0b1220);
-  background: var(--page-bg, var(--bg, #f6f9fb));
+  --ink: #304b5f;
+  --page-bg: #fcf8f2;
+  --link: #00684f;
+  --mint: #22bf85;
+  --rule: #a7cbbd;
+  width: min(89%, 72rem);
+  margin: 0 auto;
+  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
+  line-height: 1.38;
+  color: var(--ink);
+  background: var(--page-bg);
   font-family:
     "Baloo 2",
     "SF Pro Display",
@@ -72,11 +80,235 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.bg-grain {
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  background-size: 182px;
+  opacity: 0.1;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.024em;
+  line-height: 1.08;
+}
+
+a {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.17em;
+}
+
+a:hover {
+  color: #004734;
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.masthead, .masthead nav, footer {
+  display: flex;
+  align-items: center;
+}
+
+.masthead {
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding-block: clamp(0.35rem, 0.75vw, 0.875rem);
+}
+
+.masthead a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34em;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.brand {
+  min-width: 0;
+}
+
+.brand img {
+  width: clamp(7rem, 12vw, 9.5rem);
+  max-width: 100%;
+  height: auto;
+}
+
+.masthead nav {
+  gap: clamp(1.25rem, 2.7vw, 2.375rem);
+}
+
+/* Baloo's lettering sits slightly above the center of its line box. */
+.masthead nav a:not(.profile), .profile span {
+  padding-top: 0.18em;
+}
+
+.profile img {
+  width: auto;
+  height: clamp(1.125rem, 5vw, 1.375rem);
+}
+
+.resources svg {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.masthead a:is(:hover, [aria-current]) {
+  color: var(--link);
+}
+
+.masthead [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--mint);
+  text-decoration-thickness: 0.13em;
+  text-underline-offset: 0.22em;
+}
+
+h1 {
+  font-size: clamp(3rem, 6.1vw, 5rem);
+}
+
+.marked {
+  display: inline-block;
   position: relative;
 }
 
-.bg-grain > * {
-  position: relative;
-  z-index: 1;
+.marked::after {
+  content: "";
+  position: absolute;
+  left: -0.12em;
+  top: 40%;
+  width: 110%;
+  height: 1.18em;
+  background: url("/home/marker.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: brightness(1.015);
+}
+
+.resources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.25em;
+  font-size: clamp(1rem, 1.55vw, 1.1875rem);
+}
+
+.resources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48em;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.resources span {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+  text-decoration-thickness: 0.085em;
+}
+
+.resources a:hover span {
+  text-decoration-thickness: 0.14em;
+}
+
+.resources small {
+  margin-left: 0.2em;
+  font-size: 0.93em;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.3rem 2rem;
+  font-size: 1rem;
+  gap: 1.4em;
+}
+
+footer span {
+  margin-right: auto;
+  font-weight: 650;
+}
+
+footer a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 46rem) {
+  body {
+    width: min(90%, 36rem);
+  }
+
+  .masthead {
+    padding-block: 0.65rem;
+  }
+
+  .profile span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .profile {
+    min-width: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .masthead nav {
+    gap: clamp(0.35rem, 6vw - 0.85rem, 1.1rem);
+    font-size: clamp(0.875rem, 4.1vw, 1rem);
+  }
+
+  .brand img {
+    width: clamp(4.5rem, 24vw, 7rem);
+  }
+
+  h1 {
+    font-size: clamp(2.05rem, 11vw, 3.4rem);
+  }
+}
+
+@media (max-width: 23rem) {
+  footer {
+    font-size: 0.9rem;
+    gap: 0.35rem;
+  }
 }

@@ -1,0 +1,28 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:mrlesk.com:site",
+      "displayName": "Alex Gavrilescu — MrLesk",
+      "type": "application/ld+json",
+      "description": "Alex Gavrilescu’s portfolio, articles and conference talks.",
+      "representativeQueries": [
+        "What open-source tools has Alex Gavrilescu built?",
+        "Where can I find MrLesk’s articles on coding agents?",
+        "Where can I watch Alex Gavrilescu’s talks?"
+      ],
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "MrLesk",
+        "url": "https://mrlesk.com/",
+        "author": { "@type": "Person", "name": "Alex Gavrilescu" },
+        "hasPart": [
+          { "@type": "WebPageElement", "name": "Projects", "url": "https://mrlesk.com/#projects" },
+          { "@type": "Blog", "name": "Blog", "url": "https://mrlesk.com/blog/" },
+          { "@type": "CollectionPage", "name": "Talks", "url": "https://mrlesk.com/talks/" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,78 +1,118 @@
-.logo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+.talk {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(1.75rem, 2.85vw, 2.75rem);
 }
 
-.logo img {
-  width: auto;
-  max-width: clamp(104px, 12vw, 168px);
-  height: auto;
-  border: none;
-  background: transparent;
-  padding: 0;
-  box-shadow: none;
+.talk + .talk {
+  border-top: 1px solid var(--rule);
 }
 
-.logo-detail {
+.talk h2 {
+  font-size: clamp(1.65rem, 2.65vw, 2.25rem);
+  text-wrap: pretty;
+}
+
+.talk details {
+  margin-top: 0.4em;
+  font-size: clamp(1rem, 1.45vw, 1.125rem);
+}
+
+.talk summary {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  text-align: right;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--link);
+  cursor: pointer;
+  list-style: none;
 }
 
-.logo-date {
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  background: rgba(62, 81, 102, 0.12);
-  border-radius: 999px;
-  padding: 6px 14px;
-  border: 1px solid rgba(62, 81, 102, 0.18);
+.talk summary::-webkit-details-marker {
+  display: none;
 }
 
-.pill-status {
-  background: rgba(52, 211, 153, 0.14);
-  border-color: rgba(31, 156, 115, 0.3);
+.talk summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
 }
 
-.pill-event {
-  background: rgba(52, 211, 153, 0.18);
-  border-color: var(--accent-outline);
+.talk summary svg {
+  width: 1.1em;
+  height: 1.1em;
 }
 
-.cta-link-video::before {
-  margin-left: 14px;
-  content: "\25B6";
+.talk details[open] svg {
+  transform: rotate(180deg);
 }
 
-.cta-status {
-  color: rgba(74, 84, 104, 0.78);
-  background: var(--paper-muted);
-  border-radius: 999px;
-  padding: 8px 16px;
-  border: 1px dashed rgba(62, 81, 102, 0.2);
-  letter-spacing: 0.01em;
-  font-weight: 600;
+.talk details p {
+  margin-bottom: 0.65em;
+  line-height: 1.5;
 }
 
-@media (max-width: 640px) {
-  .logo {
-    align-items: flex-start;
+.appearances {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appearances li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.2rem 1rem;
+}
+
+.appearances li + li {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px dashed var(--rule);
+}
+
+.appearances h3 {
+  font-size: 1.08em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.appearances time {
+  display: block;
+  margin-top: 0.18em;
+  font-size: clamp(0.9375rem, 1.32vw, 1.08rem);
+}
+
+.appearances .resources {
+  flex: none;
+}
+
+@media (max-width: 62rem) {
+  .talk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 1.5rem;
+  }
+
+  .talk details {
+    margin-top: 0.1em;
+  }
+
+  .appearances li + li {
+    margin-top: 0.65em;
+    padding-top: 0.65em;
+  }
+}
+
+@media (max-width: 32rem) {
+  .appearances li {
     flex-direction: column;
-    gap: 12px;
+    align-items: start;
   }
 
-  .logo img {
-    width: 100px;
-  }
-
-  .logo-detail {
-    align-items: flex-start;
-    text-align: left;
+  .appearances li + li {
+    margin-top: 0.3em;
   }
 }

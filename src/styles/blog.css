@@ -1,50 +1,90 @@
-.wall-header {
-  max-width: 680px;
-  margin-bottom: clamp(32px, 6vw, 68px);
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(9.25rem, 14vw, 12.5rem) 1fr auto;
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 3.25rem);
+  padding-block: clamp(1.8rem, 3vw, 2.7rem);
 }
 
-.wall-header p {
-  margin: 0;
-  max-width: 58ch;
-  color: var(--ink-muted);
-  font-size: 1.05rem;
-  line-height: 1.7;
+.story + .story {
+  border-top: 1px solid var(--rule);
 }
 
-.card-subtitle {
-  color: var(--ink-soft);
-  font-weight: 600;
-  margin-top: 6px;
-}
-
-.card-link {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  height: 100%;
-  text-decoration: none;
+.story a {
+  display: block;
   color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
 }
 
-.card-summary {
-  color: var(--ink-muted);
+/* Leave the date and summary outside the link while keeping the row clickable. */
+.story a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }
 
-.meta {
-  gap: 8px;
+.story .post-meta {
+  padding-top: 0.3em;
 }
 
-.meta .pill {
-  padding: 6px 11px;
-  font-size: 0.78rem;
-  letter-spacing: 0.015em;
-  background: rgba(52, 211, 153, 0.1);
-  border-color: rgba(31, 156, 115, 0.22);
-  color: rgba(31, 156, 115, 0.9);
+.story h2 {
+  font-size: clamp(1.625rem, 2.75vw, 2.375rem);
+  text-wrap: balance;
 }
 
-.card::after,
-.card:hover::after,
-.card:focus-within::after {
-  opacity: 0;
+.story p {
+  margin-top: 0.55em;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.story-arrow {
+  width: 1.75em;
+  height: 1.75em;
+  color: var(--mint);
+  pointer-events: none;
+}
+
+.story a:is(:hover, :focus-visible) {
+  color: var(--link);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-arrow {
+    transition: transform 160ms ease;
+  }
+
+  .story:is(:hover, :focus-within) .story-arrow {
+    transform: translateX(0.18em);
+  }
+}
+
+@media (max-width: 46rem) {
+  .story {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.6rem 0.4rem;
+    padding-block: 1.35rem;
+  }
+
+  .story .post-meta {
+    padding-top: 0;
+    column-gap: 0.85em;
+  }
+
+  .story-copy {
+    grid-column: 1 / -1;
+  }
+
+  .story h2 {
+    text-wrap: pretty;
+  }
+
+  .story-arrow {
+    grid-area: 1 / 2;
+    width: 1.4em;
+    height: 1.4em;
+  }
 }
