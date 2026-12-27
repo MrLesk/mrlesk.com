@@ -273,6 +273,10 @@ footer a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   h2 svg {
     transition: transform 160ms ease;
   }
