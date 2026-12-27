@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { estimateReadingTime } from "../../lib/reading-time";
 import { getCollection, render } from "astro:content";
 import "../../styles/wall.css";
 import "../../styles/blog-article.css";
@@ -25,11 +26,6 @@ const formatDateLabel = (isoDate) =>
     day: "numeric",
     year: "numeric",
   }).format(toLocalDate(isoDate));
-
-const estimateReadingTime = (body = "") => {
-  const words = body.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
-};
 
 const { Content } = await render(post);
 const slug = post.id.replace(/\\.md$/, "");

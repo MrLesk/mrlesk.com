@@ -1,153 +1,160 @@
 ---
+import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { estimateReadingTime } from "../lib/reading-time";
+import ArrowUpRight from "../assets/phosphor/arrow-up-right-bold.svg";
+import Chat from "../assets/phosphor/chat-circle-dots.svg";
+import Code from "../assets/phosphor/code.svg";
+import FileText from "../assets/phosphor/file-text.svg";
+import GameController from "../assets/phosphor/game-controller.svg";
+import Play from "../assets/phosphor/play-circle.svg";
 import "../styles/home.css";
 
 const title = "Alex Gavrilescu — MrLesk";
-const description = "Personal site for Alex Gavrilescu, also known as MrLesk.";
-const year = new Date().getFullYear();
+const description =
+  "Alex Gavrilescu is an engineering lead at Greentube and an OpenAI Codex Ambassador in Vienna. Explore his open-source projects, games, writing and talks.";
 const canonical = "https://mrlesk.com";
-const og = {
-  type: "website",
-  title,
-  description,
-  url: canonical,
-  image: "https://mrlesk.com/alex.jpg",
-};
+const og = { type: "website", title, description, url: canonical, image: canonical + "/alex.jpg" };
+
+const [devoxx, backlogPost] = await Promise.all([
+  getEntry("talks", "devoxx/in-the-loop"),
+  getEntry("blog", "building-backlog"),
+]);
+
+const projects = [
+  {
+    name: "groma.md",
+    href: "https://github.com/MrLesk/groma.md",
+    description: "Maps how services and components in a codebase connect.",
+    art: "/home/groma.webp",
+    artHeight: 559,
+    links: [
+      {
+        icon: Play,
+        label: "In the loop, not in the dark",
+        href: devoxx?.data.videoUrl ?? "/talks",
+        detail: "Devoxx Belgium",
+      },
+    ],
+  },
+  {
+    name: "Backlog.md",
+    href: "https://github.com/MrLesk/Backlog.md",
+    description: "A task board built from Markdown files in a Git repository.",
+    art: "/home/backlog.webp",
+    links: [
+      {
+        icon: FileText,
+        label: "A year of building Backlog.md",
+        href: backlogPost ? `/blog/${backlogPost.id}` : "/blog",
+        detail: backlogPost && `${estimateReadingTime(backlogPost.body)} min read`,
+      },
+    ],
+  },
+  {
+    name: "Block & Horde",
+    href: "https://blockandhorde.com/",
+    description: "A browser game where players build barricades and fight waves of zombies, solo or with friends.",
+    art: "/home/block-and-horde.webp",
+    links: [
+      { icon: GameController, label: "Play in your browser", href: "https://blockandhorde.com/" },
+      { icon: Code, label: "How it was built", href: "https://blockandhorde.com/architecture" },
+    ],
+  },
+  {
+    name: "Agents Council",
+    href: "https://github.com/MrLesk/agents-council",
+    description: "Brings Codex, Claude Code and other coding agents into one group chat.",
+    art: "/home/agents-council.webp",
+    links: [
+      { icon: Chat, label: "Getting started", href: "https://github.com/MrLesk/agents-council#quick-start" },
+    ],
+  },
+];
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
-  themeColor="#f5f5f4"
-  canonical={canonical}
-  og={og}
-  bodyClass="bg-grain"
->
-  <main class="wrap">
-      <header class="header">
-        <img
-          class="avatar"
-          src="/alex.jpg"
-          alt="Portrait of Alex Gavrilescu"
-          width="128"
-          height="128"
-          loading="eager"
-          decoding="async"
-        />
-        <h1 class="name-lockup">
-          <span>Alex Gavrilescu</span>
-          <span class="name-alias">
-            <span>(</span>
-            <img
-              class="brand-logo"
-              src="/mrlesk-logo.svg"
-              alt="MrLesk"
-              width="1715"
-              height="320"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-            />
-            <span>)</span>
-          </span>
-        </h1>
-        <p class="tag">
-          Engineering lead · Backend &amp; Web · Greentube
-        </p>
-        <nav class="links" aria-label="Primary">
-          <a
-            class="btn accent"
-            href="/blog"
-            aria-label="Blog"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path>
-            </svg>
-            Blog
-          </a>
-          <a
-            class="btn accent"
-            href="/talks"
-            aria-label="Talks"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"></path>
-            </svg>
-            Talks
-          </a>
-          <a
-            class="btn"
-            href="https://www.linkedin.com/in/alexandrugavrilescu"
-            rel="me noopener"
-            target="_blank"
-            aria-label="LinkedIn profile"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-              ><path
-                d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V24h-4zM8.5 8.5h3.84v2.11h.05c.53-1 1.84-2.11 3.79-2.11 4.05 0 4.8 2.67 4.8 6.14V24h-4v-6.86c0-1.64-.03-3.74-2.28-3.74-2.28 0-2.63 1.78-2.63 3.62V24h-4z"
-              ></path></svg
-            >
-            LinkedIn
-          </a>
-          <a
-            class="btn"
-            href="https://github.com/MrLesk"
-            rel="me noopener"
-            target="_blank"
-            aria-label="GitHub profile"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-              ><path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.18c-3.22.7-3.9-1.4-3.9-1.4-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.26.72-1.55-2.57-.29-5.28-1.28-5.28-5.7 0-1.26.45-2.28 1.2-3.09-.12-.29-.52-1.47.12-3.06 0 0 .97-.31 3.18 1.18.92-.26 1.9-.39 2.88-.39.98 0 1.96.13 2.88.39 2.21-1.49 3.18-1.18 3.18-1.18.64 1.59.24 2.77.12 3.06.75.81 1.2 1.83 1.2 3.09 0 4.43-2.71 5.41-5.29 5.69.41.36.77 1.07.77 2.17v3.22c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .5Z"
-              ></path></svg
-            >
-            GitHub
-          </a>
-          <a
-            class="btn"
-            href="https://x.com/mrlesk"
-            rel="me noopener"
-            target="_blank"
-            aria-label="X (Twitter) profile"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-            </svg>
-            Twitter
-          </a>
-        </nav>
-      </header>
+<BaseLayout {title} {description} themeColor="#fcf8f2" {canonical} {og} bodyClass="home">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Alex Gavrilescu home">
+      <img src="/mrlesk-logo.svg" alt="MrLesk" width="1715" height="320" />
+    </a>
+    <nav aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="/blog">Blog</a>
+      <a href="/talks">Talks</a>
+      <a class="profile" href="https://github.com/MrLesk" rel="me noopener" target="_blank">
+        <img src="/home/github.svg" alt="" width="98" height="96" />
+        <span>GitHub</span>
+      </a>
+      <a class="profile" href="https://www.linkedin.com/in/alexandrugavrilescu" rel="me noopener" target="_blank">
+        <img src="/home/linkedin.png" alt="" width="635" height="540" />
+        <span>LinkedIn</span>
+      </a>
+    </nav>
+  </header>
 
-      <section class="about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <p>
-          Hi! I'm Alex Gavrilescu. I like building reliable, low-latency online gaming
-          platforms serving millions of players. I've spent 14 years in backend/web
-          (lots of .NET, Orleans, and Kubernetes), and the last few years mixing in practical AI.
+  <main>
+    <section class="intro" aria-labelledby="hello">
+      <div>
+        <div class="greeting">
+          <img class="portrait" src="/alex.jpg" alt="Alex Gavrilescu" width="400" height="400" />
+          <h1 id="hello">Hi, I’m <span class="marked">Alex.</span></h1>
+        </div>
+        <p class="lead">
+          I build online gaming platforms at Greentube and open-source tools for working with AI.
         </p>
-        <p>
-          I care about performance, readable code, and developer experience. I enjoy pairing,
-          sketching systems, and shipping small, frequent changes. I build open-source AI developer
-          tools—including <a href="https://github.com/MrLesk/Backlog.md" target="_blank" rel="noopener">Backlog.md</a>
-          (past 7,600 GitHub stars and 170,000 npm downloads a month),
-          <a href="https://github.com/MrLesk/groma.md" target="_blank" rel="noopener">groma.md</a>
-          (a live C4 architecture map for Git repos, 500+ stars), and
-          <a href="https://codex-events.com" target="_blank" rel="noopener">Codex Events</a>—and I'm part of
-          Anthropic's Claude for Open Source program.
+        <p class="roles">
+          <strong>OpenAI Codex Ambassador</strong> and co‑organizer of
+          <a href="https://www.meetup.com/vienna-ai-engineering/" target="_blank" rel="noopener">Vienna AI Engineering</a>.
         </p>
-        <p>
-          Away from work I help run the 3,400+ member Vienna AI Engineering Meetup and host Codex
-          meetups and builds as an OpenAI Codex Ambassador. Lately I've been giving
-          <a href="/talks">talks and workshops</a> on AI-assisted development at Devoxx Belgium,
-          AI DevCon NYC, AI Engineer Code Summit, and Voxxed Days Ticino.
-        </p>
-      </section>
+        <p>Based in Vienna, with roots in Buzău,&nbsp;Romania, and Reggio&nbsp;Emilia,&nbsp;Italy.</p>
+      </div>
+      <img
+        class="vienna"
+        src="/home/vienna.webp"
+        alt="Home in Vienna, with stamps from Buzău, Romania, and Reggio Emilia, Italy. This site runs on a Raspberry Pi."
+        width="1536"
+        height="1024"
+        fetchpriority="high"
+      />
+    </section>
 
-      <footer>
-        &copy; {year} Alex Gavrilescu · MrLesk<br />
-        Hosted on a Raspberry Pi, powered by Coolify and Cloudflare Tunnels.
-      </footer>
+    <section id="projects" aria-label="Projects">
+      {projects.map(({ name, href, description, art, artHeight = 560, links }) => (
+        <article class="project">
+          <h2>
+            <a href={href} target="_blank" rel="noopener">
+              <span class="marked">{name}</span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </h2>
+          <p>{description}</p>
+          <img
+            class="project-art"
+            src={art}
+            alt=""
+            width="1360"
+            height={artHeight}
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="resources">
+            {links.map(({ icon: Icon, href, label, detail }) => (
+              <a href={href} target={href.startsWith("https:") ? "_blank" : undefined} rel="noopener">
+                <Icon aria-hidden="true" />
+                <span>{label}</span>
+                {detail && <small>{detail}</small>}
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </section>
   </main>
+
+  <footer>
+    <span>© {new Date().getFullYear()} Alex Gavrilescu</span>
+    <a href="https://codex-events.com/" target="_blank" rel="noopener">Codex Events</a>
+    <a href="https://x.com/mrlesk" target="_blank" rel="me noopener" aria-label="X (Twitter)">X</a>
+  </footer>
 </BaseLayout>
