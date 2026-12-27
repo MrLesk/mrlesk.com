@@ -1,8 +1,8 @@
 # Written by the "Publish static site" workflow. Do not edit.
-# site-5b9b35c9e42730e49dd3ad4cf352e911c5bf22e3-51612085285-1
+# site-ac60346247dcc3bef5ce0d757abd0c96d4b255d5-52187433806-1
 services:
   site:
-    image: ghcr.io/mrlesk/mrlesk.com@sha256:a6c47870b29ed612c8c2d22e45c9e065f2b3b63873ff5be8def4671cc005da7d
+    image: ghcr.io/mrlesk/mrlesk.com@sha256:7bbb93fe9d3cd3aa406060f7ed02e2a7947af4d61aab2eb9f0afd302019d281c
     restart: unless-stopped
     ports:
       # The Cloudflare tunnel sends mrlesk.com to this port.
